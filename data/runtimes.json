@@ -1,0 +1,864 @@
+{
+ "schema_version": 1,
+ "run_id": "2026-12-06T19:38:06+00:00",
+ "verdicts": [
+  "Hybrid by default",
+  "Hybrid with a change",
+  "Classical only",
+  "Not measured"
+ ],
+ "plain": {
+  "Hybrid by default": "On by default",
+  "Hybrid with a change": "One setting needed",
+  "Classical only": "Upgrade needed",
+  "Not measured": "Not checked yet"
+ },
+ "groups": [
+  {
+   "id": "lambda",
+   "name": "AWS Lambda managed runtimes",
+   "decides": "AWS decides the runtime",
+   "intro": "AWS chooses the language runtime, the OpenSSL build and the bundled SDK; only the runtime version is selectable. Measured on the published base images (public.ecr.aws/lambda), arm64."
+  },
+  {
+   "id": "services",
+   "name": "Other services where AWS supplies the runtime",
+   "decides": "AWS decides the runtime",
+   "intro": "Build, data and shell environments where AWS supplies the image. Not measured yet; the reasons are listed."
+  },
+  {
+   "id": "images",
+   "name": "AWS base images",
+   "decides": "The image decides",
+   "intro": "On EC2, ECS, EKS, Fargate and Batch the workload brings its own image, so the image decides, not the compute service. These are the base images AWS publishes."
+  }
+ ],
+ "runtimes": [
+  {
+   "id": "lambda-python-3.10",
+   "group": "lambda",
+   "name": "Lambda Python 3.10",
+   "image": "public.ecr.aws/lambda/python:3.10",
+   "os": "Amazon Linux 2",
+   "verdict": "Classical only",
+   "reason": null,
+   "todo": "Move to Python 3.12 or later, then set one environment variable",
+   "version": "Python 3.10.22 \u00b7 OpenSSL 1.1.1zb",
+   "measured_client": "Python ssl module",
+   "why": "Python's ssl module uses the system OpenSSL and its default configuration. On Amazon Linux 2023 the system crypto policy sets the TLS groups, and that list leaves ML-KEM out.",
+   "upgrade": "This runtime runs on Amazon Linux 2 with OpenSSL 1.1.1, which has no post-quantum key exchange, so no setting turns post-quantum encryption on. Lambda Python 3.12 and later run on Amazon Linux 2023 with OpenSSL 3.5, where one environment variable turns it on.",
+   "docs": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-python.html",
+   "headline": [
+    "lambda/python:3.10",
+    "boto3",
+    "default"
+   ],
+   "changes": [
+    {
+     "text": "Set OPENSSL_CONF to a file whose Groups line lists X25519MLKEM768 first (example: sdktrack/clients/openssl-pq.cnf).",
+     "row": [
+      "lambda/python:3.10",
+      "boto3",
+      "opt-in: OPENSSL_CONF"
+     ],
+     "elsewhere": null,
+     "offer": "Not measured"
+    }
+   ]
+  },
+  {
+   "id": "lambda-python-3.11",
+   "group": "lambda",
+   "name": "Lambda Python 3.11",
+   "image": "public.ecr.aws/lambda/python:3.11",
+   "os": "Amazon Linux 2",
+   "verdict": "Classical only",
+   "reason": null,
+   "todo": "Move to Python 3.12 or later, then set one environment variable",
+   "version": "Python 3.11.18 \u00b7 OpenSSL 1.1.1zb",
+   "measured_client": "AWS SDK for Python (boto3)",
+   "why": "Python's ssl module uses the system OpenSSL and its default configuration. On Amazon Linux 2023 the system crypto policy sets the TLS groups, and that list leaves ML-KEM out.",
+   "upgrade": "This runtime runs on Amazon Linux 2 with OpenSSL 1.1.1, which has no post-quantum key exchange, so no setting turns post-quantum encryption on. Lambda Python 3.12 and later run on Amazon Linux 2023 with OpenSSL 3.5, where one environment variable turns it on.",
+   "docs": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-python.html",
+   "headline": [
+    "lambda/python:3.11",
+    "boto3",
+    "default"
+   ],
+   "changes": [
+    {
+     "text": "Set OPENSSL_CONF to a file whose Groups line lists X25519MLKEM768 first (example: sdktrack/clients/openssl-pq.cnf).",
+     "row": [
+      "lambda/python:3.11",
+      "boto3",
+      "opt-in: OPENSSL_CONF"
+     ],
+     "elsewhere": null,
+     "offer": "Classical only"
+    }
+   ]
+  },
+  {
+   "id": "lambda-python-3.12",
+   "group": "lambda",
+   "name": "Lambda Python 3.12",
+   "image": "public.ecr.aws/lambda/python:3.12",
+   "os": "Amazon Linux 2023",
+   "verdict": "Hybrid with a change",
+   "reason": null,
+   "todo": "Set one environment variable",
+   "version": "Python 3.12.16 \u00b7 OpenSSL 3.5.8",
+   "measured_client": "AWS SDK for Python (boto3)",
+   "why": "Python's ssl module uses the system OpenSSL and its default configuration. On Amazon Linux 2023 the system crypto policy sets the TLS groups, and that list leaves ML-KEM out.",
+   "upgrade": null,
+   "docs": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-python.html",
+   "headline": [
+    "lambda/python:3.12",
+    "boto3",
+    "default"
+   ],
+   "changes": [
+    {
+     "text": "Set OPENSSL_CONF to a file whose Groups line lists X25519MLKEM768 first (example: sdktrack/clients/openssl-pq.cnf).",
+     "row": [
+      "lambda/python:3.12",
+      "boto3",
+      "opt-in: OPENSSL_CONF"
+     ],
+     "elsewhere": null,
+     "offer": "Hybrid ML-KEM"
+    }
+   ]
+  },
+  {
+   "id": "lambda-python-3.13",
+   "group": "lambda",
+   "name": "Lambda Python 3.13",
+   "image": "public.ecr.aws/lambda/python:3.13",
+   "os": "Amazon Linux 2023",
+   "verdict": "Hybrid with a change",
+   "reason": null,
+   "todo": "Set one environment variable",
+   "version": "Python 3.13.18 \u00b7 OpenSSL 3.5.8",
+   "measured_client": "AWS SDK for Python (boto3)",
+   "why": "Python's ssl module uses the system OpenSSL and its default configuration. On Amazon Linux 2023 the system crypto policy sets the TLS groups, and that list leaves ML-KEM out.",
+   "upgrade": null,
+   "docs": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-python.html",
+   "headline": [
+    "lambda/python:3.13",
+    "boto3",
+    "default"
+   ],
+   "changes": [
+    {
+     "text": "Set OPENSSL_CONF to a file whose Groups line lists X25519MLKEM768 first (example: sdktrack/clients/openssl-pq.cnf).",
+     "row": [
+      "lambda/python:3.13",
+      "boto3",
+      "opt-in: OPENSSL_CONF"
+     ],
+     "elsewhere": null,
+     "offer": "Hybrid ML-KEM"
+    }
+   ]
+  },
+  {
+   "id": "lambda-python-3.14",
+   "group": "lambda",
+   "name": "Lambda Python 3.14",
+   "image": "public.ecr.aws/lambda/python:3.14",
+   "os": "Amazon Linux 2023",
+   "verdict": "Hybrid with a change",
+   "reason": null,
+   "todo": "Set one environment variable",
+   "version": "Python 3.14.10 \u00b7 OpenSSL 3.5.8",
+   "measured_client": "AWS SDK for Python (boto3)",
+   "why": "Python's ssl module uses the system OpenSSL and its default configuration. On Amazon Linux 2023 the system crypto policy sets the TLS groups, and that list leaves ML-KEM out.",
+   "upgrade": null,
+   "docs": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-python.html",
+   "headline": [
+    "lambda/python:3.14",
+    "boto3",
+    "default"
+   ],
+   "changes": [
+    {
+     "text": "Set OPENSSL_CONF to a file whose Groups line lists X25519MLKEM768 first (example: sdktrack/clients/openssl-pq.cnf).",
+     "row": [
+      "lambda/python:3.14",
+      "boto3",
+      "opt-in: OPENSSL_CONF"
+     ],
+     "elsewhere": null,
+     "offer": "Hybrid ML-KEM"
+    }
+   ]
+  },
+  {
+   "id": "lambda-nodejs-20",
+   "group": "lambda",
+   "name": "Lambda Node.js 20",
+   "image": "public.ecr.aws/lambda/nodejs:20",
+   "os": "Amazon Linux 2023",
+   "verdict": "Classical only",
+   "reason": null,
+   "todo": "Move to Node.js 22 or later",
+   "version": "Node 20.20.2 \u00b7 OpenSSL 3.2.6",
+   "measured_client": "AWS SDK for JavaScript v3 (Node.js)",
+   "why": "Node.js bundles its own OpenSSL, so the Node.js version decides. Node.js 22.20.0 and 24.5.0 and later bundle OpenSSL 3.5 and offer hybrid PQC by default.",
+   "upgrade": "Node.js 20 bundles OpenSSL 3.0, which has no ML-KEM, so no setting switches it on. Move to nodejs22.x or later.",
+   "docs": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-nodejs.html",
+   "headline": [
+    "lambda/nodejs:20",
+    "aws-sdk-js-v3",
+    "default"
+   ],
+   "changes": []
+  },
+  {
+   "id": "lambda-nodejs-22",
+   "group": "lambda",
+   "name": "Lambda Node.js 22",
+   "image": "public.ecr.aws/lambda/nodejs:22",
+   "os": "Amazon Linux 2023",
+   "verdict": "Hybrid by default",
+   "reason": null,
+   "todo": "Nothing to do",
+   "version": "Node 22.23.5 \u00b7 OpenSSL 3.5.9",
+   "measured_client": "AWS SDK for JavaScript v3 (Node.js)",
+   "why": "Node.js bundles its own OpenSSL, so the Node.js version decides. Node.js 22.20.0 and 24.5.0 and later bundle OpenSSL 3.5 and offer hybrid PQC by default.",
+   "upgrade": "Node.js 20 bundles OpenSSL 3.0, which has no ML-KEM, so no setting switches it on. Move to nodejs22.x or later.",
+   "docs": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-nodejs.html",
+   "headline": [
+    "lambda/nodejs:22",
+    "aws-sdk-js-v3",
+    "default"
+   ],
+   "changes": []
+  },
+  {
+   "id": "lambda-nodejs-24",
+   "group": "lambda",
+   "name": "Lambda Node.js 24",
+   "image": "public.ecr.aws/lambda/nodejs:24",
+   "os": "Amazon Linux 2023",
+   "verdict": "Hybrid by default",
+   "reason": null,
+   "todo": "Nothing to do",
+   "version": "Node 24.23.0 \u00b7 OpenSSL 3.5.9",
+   "measured_client": "AWS SDK for JavaScript v3 (Node.js)",
+   "why": "Node.js bundles its own OpenSSL, so the Node.js version decides. Node.js 22.20.0 and 24.5.0 and later bundle OpenSSL 3.5 and offer hybrid PQC by default.",
+   "upgrade": "Node.js 20 bundles OpenSSL 3.0, which has no ML-KEM, so no setting switches it on. Move to nodejs22.x or later.",
+   "docs": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-nodejs.html",
+   "headline": [
+    "lambda/nodejs:24",
+    "aws-sdk-js-v3",
+    "default"
+   ],
+   "changes": []
+  },
+  {
+   "id": "lambda-java-11",
+   "group": "lambda",
+   "name": "Lambda Java 11",
+   "image": "public.ecr.aws/lambda/java:11",
+   "os": "Amazon Linux 2",
+   "verdict": "Hybrid with a change",
+   "reason": null,
+   "todo": "Switch the SDK to its AWS CRT HTTP client",
+   "version": "Java 11.0.33.1+1-LTS \u00b7 JSSE",
+   "measured_client": "Java JSSE (SSLSocket, HttpClient)",
+   "why": "The AWS SDK for Java's default HTTP clients (Apache, URLConnection, Netty) use the JDK's JSSE. JSSE offers X25519MLKEM768 by default from JDK 25 in the builds measured; on earlier JDKs the jdk.tls.namedGroups setting cannot add it.",
+   "upgrade": null,
+   "docs": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-java.html",
+   "headline": [
+    "lambda/java:11",
+    "java-jsse",
+    "default"
+   ],
+   "changes": [
+    {
+     "text": "Use the AWS CRT HTTP client from the AWS SDK for Java 2.x 2.35.11 or later. It brings its own TLS stack (s2n-tls and AWS-LC) and offers hybrid PQC by default.",
+     "row": [
+      "java-sdk/2.35.11-jdk21",
+      "aws-sdk-java-v2-crt",
+      "default"
+     ],
+     "elsewhere": "Eclipse Temurin 21",
+     "offer": "Hybrid ML-KEM"
+    }
+   ]
+  },
+  {
+   "id": "lambda-java-17",
+   "group": "lambda",
+   "name": "Lambda Java 17",
+   "image": "public.ecr.aws/lambda/java:17",
+   "os": "Amazon Linux 2023",
+   "verdict": "Hybrid with a change",
+   "reason": null,
+   "todo": "Switch the SDK to its AWS CRT HTTP client",
+   "version": "Java 17.0.21.1+2-LTS \u00b7 JSSE",
+   "measured_client": "Java JSSE (SSLSocket, HttpClient)",
+   "why": "The AWS SDK for Java's default HTTP clients (Apache, URLConnection, Netty) use the JDK's JSSE. JSSE offers X25519MLKEM768 by default from JDK 25 in the builds measured; on earlier JDKs the jdk.tls.namedGroups setting cannot add it.",
+   "upgrade": null,
+   "docs": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-java.html",
+   "headline": [
+    "lambda/java:17",
+    "java-jsse",
+    "default"
+   ],
+   "changes": [
+    {
+     "text": "Use the AWS CRT HTTP client from the AWS SDK for Java 2.x 2.35.11 or later. It brings its own TLS stack (s2n-tls and AWS-LC) and offers hybrid PQC by default.",
+     "row": [
+      "java-sdk/2.35.11-jdk21",
+      "aws-sdk-java-v2-crt",
+      "default"
+     ],
+     "elsewhere": "Eclipse Temurin 21",
+     "offer": "Hybrid ML-KEM"
+    }
+   ]
+  },
+  {
+   "id": "lambda-java-21",
+   "group": "lambda",
+   "name": "Lambda Java 21",
+   "image": "public.ecr.aws/lambda/java:21",
+   "os": "Amazon Linux 2023",
+   "verdict": "Hybrid with a change",
+   "reason": null,
+   "todo": "Switch the SDK to its AWS CRT HTTP client",
+   "version": "Java 21.0.13.1+2-LTS \u00b7 JSSE",
+   "measured_client": "Java JSSE (SSLSocket, HttpClient)",
+   "why": "The AWS SDK for Java's default HTTP clients (Apache, URLConnection, Netty) use the JDK's JSSE. JSSE offers X25519MLKEM768 by default from JDK 25 in the builds measured; on earlier JDKs the jdk.tls.namedGroups setting cannot add it.",
+   "upgrade": null,
+   "docs": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-java.html",
+   "headline": [
+    "lambda/java:21",
+    "java-jsse",
+    "default"
+   ],
+   "changes": [
+    {
+     "text": "Use the AWS CRT HTTP client from the AWS SDK for Java 2.x 2.35.11 or later. It brings its own TLS stack (s2n-tls and AWS-LC) and offers hybrid PQC by default.",
+     "row": [
+      "java-sdk/2.35.11-jdk21",
+      "aws-sdk-java-v2-crt",
+      "default"
+     ],
+     "elsewhere": "Eclipse Temurin 21",
+     "offer": "Hybrid ML-KEM"
+    }
+   ]
+  },
+  {
+   "id": "lambda-java-25",
+   "group": "lambda",
+   "name": "Lambda Java 25",
+   "image": "public.ecr.aws/lambda/java:25",
+   "os": "Amazon Linux 2023",
+   "verdict": "Hybrid by default",
+   "reason": null,
+   "todo": "Nothing to do",
+   "version": "Java 25.0.5.1+2-LTS \u00b7 JSSE",
+   "measured_client": "Java JSSE (SSLSocket, HttpClient)",
+   "why": "The AWS SDK for Java's default HTTP clients (Apache, URLConnection, Netty) use the JDK's JSSE. JSSE offers X25519MLKEM768 by default from JDK 25 in the builds measured; on earlier JDKs the jdk.tls.namedGroups setting cannot add it.",
+   "upgrade": null,
+   "docs": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-java.html",
+   "headline": [
+    "lambda/java:25",
+    "java-jsse",
+    "default"
+   ],
+   "changes": [
+    {
+     "text": "Use the AWS CRT HTTP client from the AWS SDK for Java 2.x 2.35.11 or later. It brings its own TLS stack (s2n-tls and AWS-LC) and offers hybrid PQC by default.",
+     "row": [
+      "java-sdk/2.35.11-jdk21",
+      "aws-sdk-java-v2-crt",
+      "default"
+     ],
+     "elsewhere": "Eclipse Temurin 21",
+     "offer": "Hybrid ML-KEM"
+    }
+   ]
+  },
+  {
+   "id": "lambda-dotnet-8",
+   "group": "lambda",
+   "name": "Lambda .NET 8",
+   "image": "public.ecr.aws/lambda/dotnet:8",
+   "os": "Amazon Linux 2023",
+   "verdict": "Hybrid with a change",
+   "reason": null,
+   "todo": "Set one environment variable",
+   "version": ".NET 8.0.34 \u00b7 OpenSSL 3.5.8",
+   "measured_client": "AWS SDK for .NET",
+   "why": ".NET on Linux uses the system OpenSSL with its default configuration, so the Amazon Linux 2023 crypto policy decides.",
+   "upgrade": null,
+   "docs": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-csharp.html",
+   "headline": [
+    "lambda/dotnet:8",
+    "aws-sdk-dotnet",
+    "default"
+   ],
+   "changes": [
+    {
+     "text": "Set OPENSSL_CONF to a file whose Groups line lists X25519MLKEM768 first (example: sdktrack/clients/openssl-pq.cnf).",
+     "row": [
+      "lambda/dotnet:8",
+      "aws-sdk-dotnet",
+      "opt-in: OPENSSL_CONF"
+     ],
+     "elsewhere": null,
+     "offer": "Hybrid ML-KEM"
+    }
+   ]
+  },
+  {
+   "id": "lambda-dotnet-10",
+   "group": "lambda",
+   "name": "Lambda .NET 10",
+   "image": "public.ecr.aws/lambda/dotnet:10",
+   "os": "Amazon Linux 2023",
+   "verdict": "Hybrid with a change",
+   "reason": null,
+   "todo": "Set one environment variable",
+   "version": ".NET 10.0.15 \u00b7 OpenSSL 3.5.8",
+   "measured_client": "AWS SDK for .NET",
+   "why": ".NET on Linux uses the system OpenSSL with its default configuration, so the Amazon Linux 2023 crypto policy decides.",
+   "upgrade": null,
+   "docs": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-csharp.html",
+   "headline": [
+    "lambda/dotnet:10",
+    "aws-sdk-dotnet",
+    "default"
+   ],
+   "changes": [
+    {
+     "text": "Set OPENSSL_CONF to a file whose Groups line lists X25519MLKEM768 first (example: sdktrack/clients/openssl-pq.cnf).",
+     "row": [
+      "lambda/dotnet:10",
+      "aws-sdk-dotnet",
+      "opt-in: OPENSSL_CONF"
+     ],
+     "elsewhere": null,
+     "offer": "Hybrid ML-KEM"
+    }
+   ]
+  },
+  {
+   "id": "lambda-ruby-3.3",
+   "group": "lambda",
+   "name": "Lambda Ruby 3.3",
+   "image": "public.ecr.aws/lambda/ruby:3.3",
+   "os": "Amazon Linux 2023",
+   "verdict": "Hybrid with a change",
+   "reason": null,
+   "todo": "Set one environment variable",
+   "version": "Ruby 3.3.14 \u00b7 OpenSSL 3.5.8",
+   "measured_client": "AWS SDK for Ruby v3",
+   "why": "Ruby's openssl extension uses the system OpenSSL and its default configuration.",
+   "upgrade": null,
+   "docs": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-ruby.html",
+   "headline": [
+    "lambda/ruby:3.3",
+    "aws-sdk-ruby",
+    "default"
+   ],
+   "changes": [
+    {
+     "text": "Set OPENSSL_CONF to a file whose Groups line lists X25519MLKEM768 first (example: sdktrack/clients/openssl-pq.cnf).",
+     "row": [
+      "lambda/ruby:3.3",
+      "aws-sdk-ruby",
+      "opt-in: OPENSSL_CONF"
+     ],
+     "elsewhere": null,
+     "offer": "Hybrid ML-KEM"
+    },
+    {
+     "text": "Set OPENSSL_CONF to a file whose Groups line lists X25519MLKEM768 first (example: sdktrack/clients/openssl-pq.cnf). Checked with Ruby's openssl library.",
+     "row": [
+      "lambda/ruby:3.3",
+      "ruby-openssl",
+      "opt-in: OPENSSL_CONF"
+     ],
+     "elsewhere": null,
+     "offer": "Hybrid ML-KEM"
+    }
+   ]
+  },
+  {
+   "id": "lambda-ruby-3.4",
+   "group": "lambda",
+   "name": "Lambda Ruby 3.4",
+   "image": "public.ecr.aws/lambda/ruby:3.4",
+   "os": "Amazon Linux 2023",
+   "verdict": "Hybrid with a change",
+   "reason": null,
+   "todo": "Set one environment variable",
+   "version": "Ruby 3.4.13 \u00b7 OpenSSL 3.5.8",
+   "measured_client": "AWS SDK for Ruby v3",
+   "why": "Ruby's openssl extension uses the system OpenSSL and its default configuration.",
+   "upgrade": null,
+   "docs": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-ruby.html",
+   "headline": [
+    "lambda/ruby:3.4",
+    "aws-sdk-ruby",
+    "default"
+   ],
+   "changes": [
+    {
+     "text": "Set OPENSSL_CONF to a file whose Groups line lists X25519MLKEM768 first (example: sdktrack/clients/openssl-pq.cnf).",
+     "row": [
+      "lambda/ruby:3.4",
+      "aws-sdk-ruby",
+      "opt-in: OPENSSL_CONF"
+     ],
+     "elsewhere": null,
+     "offer": "Hybrid ML-KEM"
+    },
+    {
+     "text": "Set OPENSSL_CONF to a file whose Groups line lists X25519MLKEM768 first (example: sdktrack/clients/openssl-pq.cnf). Checked with Ruby's openssl library.",
+     "row": [
+      "lambda/ruby:3.4",
+      "ruby-openssl",
+      "opt-in: OPENSSL_CONF"
+     ],
+     "elsewhere": null,
+     "offer": "Hybrid ML-KEM"
+    }
+   ]
+  },
+  {
+   "id": "lambda-provided-al2023",
+   "group": "lambda",
+   "name": "Lambda OS-only runtime (al2023)",
+   "image": "public.ecr.aws/lambda/provided:al2023",
+   "os": "Amazon Linux 2023",
+   "verdict": "Hybrid with a change",
+   "reason": null,
+   "todo": "Set one environment variable",
+   "version": "OpenSSL 3.5.8",
+   "measured_client": "OpenSSL (s_client defaults)",
+   "why": "The OS-only runtime has no language runtime. Anything linked against the system OpenSSL follows this row. Go and Rust binaries usually bring their own TLS stack: see the Go and rustls pages.",
+   "upgrade": null,
+   "docs": "https://docs.aws.amazon.com/lambda/latest/dg/runtimes-provided.html",
+   "headline": [
+    "lambda/provided:al2023",
+    "openssl-cli",
+    "default"
+   ],
+   "changes": [
+    {
+     "text": "Set OPENSSL_CONF to a file whose Groups line lists X25519MLKEM768 first (example: sdktrack/clients/openssl-pq.cnf).",
+     "row": [
+      "lambda/provided:al2023",
+      "openssl-cli",
+      "opt-in: OPENSSL_CONF"
+     ],
+     "elsewhere": null,
+     "offer": "Hybrid ML-KEM"
+    }
+   ]
+  },
+  {
+   "id": "lambda-provided-al2",
+   "group": "lambda",
+   "name": "Lambda OS-only runtime (al2)",
+   "image": "public.ecr.aws/lambda/provided:al2",
+   "os": "Amazon Linux 2",
+   "verdict": "Not measured",
+   "reason": "The image has no OpenSSL command line tool and no package manager to add one. The Amazon Linux 2 system OpenSSL is checked through the Lambda Python 3.10 and 3.11 and Java 11 runtimes, which are classical only.",
+   "todo": "",
+   "version": "",
+   "measured_client": "",
+   "why": null,
+   "upgrade": null,
+   "docs": "https://docs.aws.amazon.com/lambda/latest/dg/runtimes-provided.html",
+   "headline": null,
+   "changes": []
+  },
+  {
+   "id": "codebuild-standard",
+   "group": "services",
+   "name": "CodeBuild standard images",
+   "image": "public.ecr.aws/codebuild/amazonlinux-aarch64-standard:3.0, amazonlinux-x86_64-standard:5.0",
+   "os": null,
+   "verdict": "Not measured",
+   "reason": "Each image is about 5 GB compressed and well over 10 GB unpacked, more than the free disk on the machine that ran these probes. Planned for the hosted run.",
+   "todo": "",
+   "version": "",
+   "measured_client": "",
+   "why": null,
+   "upgrade": null,
+   "docs": "https://docs.aws.amazon.com/codebuild/latest/userguide/build-env-ref-available.html",
+   "headline": null,
+   "changes": []
+  },
+  {
+   "id": "glue-5",
+   "group": "services",
+   "name": "AWS Glue 5.0",
+   "image": "public.ecr.aws/glue/aws-glue-libs:5",
+   "os": null,
+   "verdict": "Not measured",
+   "reason": "The local development image is about 5 GB compressed, too large for the free disk on the machine that ran these probes. Planned for the hosted run.",
+   "todo": "",
+   "version": "",
+   "measured_client": "",
+   "why": null,
+   "upgrade": null,
+   "docs": "https://docs.aws.amazon.com/glue/latest/dg/develop-local-docker-image.html",
+   "headline": null,
+   "changes": []
+  },
+  {
+   "id": "cloudshell",
+   "group": "services",
+   "name": "AWS CloudShell",
+   "image": null,
+   "os": null,
+   "verdict": "Not measured",
+   "reason": "AWS publishes no CloudShell image. It can be measured only from inside a CloudShell session.",
+   "todo": "",
+   "version": "",
+   "measured_client": "",
+   "why": null,
+   "upgrade": null,
+   "docs": "https://docs.aws.amazon.com/cloudshell/latest/userguide/vm-specs.html",
+   "headline": null,
+   "changes": []
+  },
+  {
+   "id": "emr",
+   "group": "services",
+   "name": "Amazon EMR (on EKS and Serverless)",
+   "image": null,
+   "os": null,
+   "verdict": "Not measured",
+   "reason": "The EMR base images are in AWS-owned ECR registries that need AWS credentials to pull.",
+   "todo": "",
+   "version": "",
+   "measured_client": "",
+   "why": null,
+   "upgrade": null,
+   "docs": "https://docs.aws.amazon.com/emr/latest/EMR-on-EKS-DevelopmentGuide/docker-custom-images-tag.html",
+   "headline": null,
+   "changes": []
+  },
+  {
+   "id": "amazonlinux-2023",
+   "group": "images",
+   "name": "Amazon Linux 2023",
+   "image": "amazonlinux:2023",
+   "os": "Amazon Linux 2023",
+   "verdict": "Hybrid with a change",
+   "reason": null,
+   "todo": "Run one command to change the system crypto policy",
+   "version": "Python 3.9.25 \u00b7 OpenSSL 3.5.8",
+   "measured_client": "Python ssl module",
+   "why": "Amazon Linux 2023 ships OpenSSL 3.5, but the default system crypto policy leaves ML-KEM out of the TLS groups.",
+   "upgrade": null,
+   "docs": "https://docs.aws.amazon.com/linux/al2023/ug/crypto-policies.html",
+   "headline": [
+    "amazonlinux/2023",
+    "python-ssl",
+    "default"
+   ],
+   "changes": [
+    {
+     "text": "Switch the system crypto policy: update-crypto-policies --set DEFAULT:PQ",
+     "row": [
+      "amazonlinux/2023",
+      "python-ssl",
+      "opt-in: crypto policy"
+     ],
+     "elsewhere": null,
+     "offer": "Hybrid ML-KEM"
+    },
+    {
+     "text": "Set OPENSSL_CONF to a file whose Groups line lists X25519MLKEM768 first (example: sdktrack/clients/openssl-pq.cnf).",
+     "row": [
+      "amazonlinux/2023",
+      "python-ssl",
+      "opt-in: OPENSSL_CONF"
+     ],
+     "elsewhere": null,
+     "offer": "Hybrid ML-KEM"
+    }
+   ]
+  },
+  {
+   "id": "amazonlinux-2",
+   "group": "images",
+   "name": "Amazon Linux 2",
+   "image": "amazonlinux:2",
+   "os": "Amazon Linux 2",
+   "verdict": "Classical only",
+   "reason": null,
+   "todo": "Move to Amazon Linux 2023",
+   "version": "Python 3.7.16 \u00b7 OpenSSL 1.0.2k",
+   "measured_client": "Python ssl module",
+   "why": "Amazon Linux 2's system OpenSSL is 1.0.2, which has no TLS 1.3 groups beyond the classical curves.",
+   "upgrade": "No setting switches it on. Move to Amazon Linux 2023, or use a runtime that brings its own TLS stack.",
+   "docs": "https://aws.amazon.com/amazon-linux-2/faqs/",
+   "headline": [
+    "amazonlinux/2",
+    "python-ssl",
+    "default"
+   ],
+   "changes": []
+  },
+  {
+   "id": "amazonlinux-2027",
+   "group": "images",
+   "name": "Amazon Linux 2027",
+   "image": "amazonlinux:2027",
+   "os": "Amazon Linux 2027",
+   "verdict": "Hybrid by default",
+   "reason": null,
+   "todo": "Nothing to do",
+   "version": "Python 3.15.2 \u00b7 AWS-LC FIPS 5.12.0",
+   "measured_client": "Python ssl module",
+   "why": "Measured on the amazonlinux:2027 container image from ECR Public.",
+   "upgrade": null,
+   "docs": "https://gallery.ecr.aws/amazonlinux/amazonlinux",
+   "headline": [
+    "amazonlinux/2027",
+    "python-ssl",
+    "default"
+   ],
+   "changes": []
+  },
+  {
+   "id": "corretto-11",
+   "group": "images",
+   "name": "Amazon Corretto 11",
+   "image": "amazoncorretto:11",
+   "os": null,
+   "verdict": "Classical only",
+   "reason": null,
+   "todo": "Move to Corretto 25 or later, or use the AWS SDK's AWS CRT HTTP client",
+   "version": "Java 11.0.33.1+1-LTS \u00b7 JSSE",
+   "measured_client": "Java JSSE (SSLSocket, HttpClient)",
+   "why": "JSSE in the JDK decides. It offers X25519MLKEM768 by default from JDK 25 in the builds measured.",
+   "upgrade": "JDK versions before 25 cannot offer post-quantum key exchange, and no setting adds it. Move to Corretto 25 or later. With the AWS SDK for Java 2.x, the AWS CRT HTTP client turns post-quantum encryption on even on older JDKs.",
+   "docs": "https://gallery.ecr.aws/amazoncorretto/amazoncorretto",
+   "headline": [
+    "java/corretto-11",
+    "java-jsse",
+    "default"
+   ],
+   "changes": []
+  },
+  {
+   "id": "corretto-17",
+   "group": "images",
+   "name": "Amazon Corretto 17",
+   "image": "amazoncorretto:17",
+   "os": null,
+   "verdict": "Classical only",
+   "reason": null,
+   "todo": "Move to Corretto 25 or later, or use the AWS SDK's AWS CRT HTTP client",
+   "version": "Java 17.0.21.1+2-LTS \u00b7 JSSE",
+   "measured_client": "Java JSSE (SSLSocket, HttpClient)",
+   "why": "JSSE in the JDK decides. It offers X25519MLKEM768 by default from JDK 25 in the builds measured.",
+   "upgrade": "JDK versions before 25 cannot offer post-quantum key exchange, and no setting adds it. Move to Corretto 25 or later. With the AWS SDK for Java 2.x, the AWS CRT HTTP client turns post-quantum encryption on even on older JDKs.",
+   "docs": "https://gallery.ecr.aws/amazoncorretto/amazoncorretto",
+   "headline": [
+    "java/corretto-17",
+    "java-jsse",
+    "default"
+   ],
+   "changes": []
+  },
+  {
+   "id": "corretto-21",
+   "group": "images",
+   "name": "Amazon Corretto 21",
+   "image": "amazoncorretto:21",
+   "os": null,
+   "verdict": "Classical only",
+   "reason": null,
+   "todo": "Move to Corretto 25 or later, or use the AWS SDK's AWS CRT HTTP client",
+   "version": "Java 21.0.13.1+2-LTS \u00b7 JSSE",
+   "measured_client": "Java JSSE (SSLSocket, HttpClient)",
+   "why": "JSSE in the JDK decides. It offers X25519MLKEM768 by default from JDK 25 in the builds measured.",
+   "upgrade": "JDK versions before 25 cannot offer post-quantum key exchange, and no setting adds it. Move to Corretto 25 or later. With the AWS SDK for Java 2.x, the AWS CRT HTTP client turns post-quantum encryption on even on older JDKs.",
+   "docs": "https://gallery.ecr.aws/amazoncorretto/amazoncorretto",
+   "headline": [
+    "java/corretto-21",
+    "java-jsse",
+    "default"
+   ],
+   "changes": []
+  },
+  {
+   "id": "corretto-25",
+   "group": "images",
+   "name": "Amazon Corretto 25",
+   "image": "amazoncorretto:25",
+   "os": null,
+   "verdict": "Hybrid by default",
+   "reason": null,
+   "todo": "Nothing to do",
+   "version": "Java 25.0.5.1+2-LTS \u00b7 JSSE",
+   "measured_client": "Java JSSE (SSLSocket, HttpClient)",
+   "why": "JSSE in the JDK decides. It offers X25519MLKEM768 by default from JDK 25 in the builds measured.",
+   "upgrade": "JDK versions before 25 cannot offer post-quantum key exchange, and no setting adds it. Move to Corretto 25 or later. With the AWS SDK for Java 2.x, the AWS CRT HTTP client turns post-quantum encryption on even on older JDKs.",
+   "docs": "https://gallery.ecr.aws/amazoncorretto/amazoncorretto",
+   "headline": [
+    "java/corretto-25",
+    "java-jsse",
+    "default"
+   ],
+   "changes": []
+  },
+  {
+   "id": "corretto-27",
+   "group": "images",
+   "name": "Amazon Corretto 27",
+   "image": "amazoncorretto:27",
+   "os": null,
+   "verdict": "Hybrid by default",
+   "reason": null,
+   "todo": "Nothing to do",
+   "version": "Java 27.0.1.1+4-FR \u00b7 JSSE",
+   "measured_client": "Java JSSE (SSLSocket, HttpClient)",
+   "why": "JSSE in the JDK decides. It offers X25519MLKEM768 by default from JDK 25 in the builds measured.",
+   "upgrade": "JDK versions before 25 cannot offer post-quantum key exchange, and no setting adds it. Move to Corretto 25 or later. With the AWS SDK for Java 2.x, the AWS CRT HTTP client turns post-quantum encryption on even on older JDKs.",
+   "docs": "https://gallery.ecr.aws/amazoncorretto/amazoncorretto",
+   "headline": [
+    "java/corretto-27",
+    "java-jsse",
+    "default"
+   ],
+   "changes": []
+  },
+  {
+   "id": "aws-cli-image",
+   "group": "images",
+   "name": "AWS CLI v2 image",
+   "image": "amazon/aws-cli:latest",
+   "os": null,
+   "verdict": "Hybrid by default",
+   "reason": null,
+   "todo": "Nothing to do",
+   "version": "OpenSSL 3.5.9",
+   "measured_client": "AWS CLI v2",
+   "why": "The AWS CLI bundles its own Python and OpenSSL. The image moved from OpenSSL 1.1.1 to 3.5.6 at 2.34.53.",
+   "upgrade": null,
+   "docs": "https://docs.aws.amazon.com/cli/latest/userguide/getting-started-docker.html",
+   "headline": [
+    "aws-cli/latest",
+    "aws-cli",
+    "default"
+   ],
+   "changes": []
+  }
+ ]
+}

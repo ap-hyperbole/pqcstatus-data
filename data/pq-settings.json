@@ -1,0 +1,551 @@
+{
+ "schema_version": 1,
+ "version": 1,
+ "updated": "2026-12-10",
+ "changelog": [
+  "2026-12-10: first draft, 23 rows."
+ ],
+ "verdicts": {
+  "on": "On by default",
+  "setting": "One setting needed",
+  "upgrade": "Upgrade needed",
+  "none": "Not available",
+  "not_confirmed": "Not confirmed"
+ },
+ "rows": [
+  {
+   "group": "Web, API and load balancer endpoints",
+   "id": "cloudfront-viewer",
+   "service": "Amazon CloudFront",
+   "endpoint": "Viewer to edge (distribution domain)",
+   "verdict": "on",
+   "setting": "Viewer security policy",
+   "pq_values": "All security policies",
+   "default": "TLSv1 with the default *.cloudfront.net certificate; post-quantum applies to every policy",
+   "detail": "Hybrid groups X25519MLKEM768 and SecP256r1MLKEM768, TLS 1.3 only. A TLS 1.2 connection uses a classical group. TLSv1.3_2025 refuses TLS 1.2 and earlier. Probe on 10 Dec 2026 of d1.awsstatic.com (an AWS-run CloudFront distribution): TLS 1.3 negotiated X25519MLKEM768; TLS 1.2 negotiated X25519.",
+   "observed": {
+    "date": "2026-12-10",
+    "host": "d1.awsstatic.com",
+    "tls13_group": "X25519MLKEM768",
+    "tls12_group": "X25519"
+   },
+   "sources": [
+    {
+     "title": "CloudFront: supported protocols and ciphers between viewers and CloudFront",
+     "url": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/secure-connections-supported-viewer-protocols-ciphers.html",
+     "checked": "2026-12-10",
+     "evidence": "Quantum-safe key exchanges are only supported with TLS 1.3."
+    },
+    {
+     "title": "What's New, 5 Sep 2025: CloudFront TLS security policy with post-quantum support",
+     "url": "https://aws.amazon.com/about-aws/whats-new/2025/09/amazon-cloudfront-TLS-policy-post-quantum-support/",
+     "checked": "2026-12-10",
+     "evidence": "PQC support is available on all existing security policies by default, requiring no customer configuration."
+    },
+    {
+     "title": "CloudFront: distribution settings, security policy",
+     "url": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/DownloadDistValuesGeneral.html",
+     "checked": "2026-12-10",
+     "evidence": "CloudFront automatically sets the security policy of a standard distribution to TLSv1."
+    }
+   ]
+  },
+  {
+   "group": "Web, API and load balancer endpoints",
+   "id": "cloudfront-origin",
+   "service": "Amazon CloudFront",
+   "endpoint": "Edge to origin",
+   "verdict": "none",
+   "setting": "Origin protocol policy",
+   "pq_values": "None",
+   "default": "Classical only",
+   "detail": "The origin cipher list names only classical ECDHE and RSA key exchange. AWS lists origin support as coming soon. An ALB or API Gateway origin set to a post-quantum policy still gets a classical connection from CloudFront.",
+   "sources": [
+    {
+     "title": "CloudFront: supported protocols and ciphers between CloudFront and the origin",
+     "url": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/secure-connections-supported-ciphers-cloudfront-to-origin.html",
+     "checked": "2026-12-10",
+     "evidence": "Lists prime256v1, secp384r1 and X25519 only; no ML-KEM group."
+    },
+    {
+     "title": "AWS: post-quantum confidentiality readiness",
+     "url": "https://aws.amazon.com/security/post-quantum-cryptography/aws-pq-readiness-confidentiality/",
+     "checked": "2026-12-10",
+     "evidence": "For connections to origin servers, support is coming soon."
+    }
+   ]
+  },
+  {
+   "group": "Web, API and load balancer endpoints",
+   "id": "alb",
+   "service": "Application Load Balancer",
+   "endpoint": "HTTPS listener",
+   "verdict": "setting",
+   "setting": "Listener security policy",
+   "pq_values": "Policies with PQ in the name, for example ELBSecurityPolicy-TLS13-1-2-Res-PQ-2025-09 (AWS recommended) or ELBSecurityPolicy-TLS13-1-2-Res-FIPS-PQ-2025-09",
+   "pq_short": "ELBSecurityPolicy-TLS13-1-2-Res-PQ-2025-09 (AWS recommended)",
+   "default": "Console: ELBSecurityPolicy-TLS13-1-2-Res-PQ-2025-09 (post-quantum). CLI, CloudFormation, CDK: ELBSecurityPolicy-2016-08 (not post-quantum)",
+   "detail": "Groups X25519MLKEM768, SecP256r1MLKEM768, SecP384r1MLKEM1024, TLS 1.3 only. Existing listeners keep their policy until changed. Full PQ list: ELBSecurityPolicy-TLS13-1-3-PQ-2025-09, -TLS13-1-2-PQ-2025-09, -TLS13-1-2-Res-PQ-2025-09, -TLS13-1-2-Ext2-PQ-2025-09, -TLS13-1-2-Ext1-PQ-2025-09, -TLS13-1-0-PQ-2025-09, the FIPS-PQ-2025-09 variants, and the CNSA 2.0 policies -TLS13-1-3-CNSA2-INTEROP1-FIPS-PQ-2026-07 and -TLS13-1-2-CNSA2-INTEROP2-FIPS-PQ-2026-07. Connection logs record the key exchange.",
+   "sources": [
+    {
+     "title": "ALB: security policies",
+     "url": "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/describe-ssl-policies.html",
+     "checked": "2026-12-10",
+     "evidence": "Console ... The default security policy is ELBSecurityPolicy-TLS13-1-2-Res-PQ-2025-09. Other methods ... ELBSecurityPolicy-2016-08."
+    },
+    {
+     "title": "What's New, 21 Nov 2025: ALB and NLB post-quantum key exchange",
+     "url": "https://aws.amazon.com/about-aws/whats-new/2025/11/network-load-balancers-post-quantum-key-exchange-tls/",
+     "checked": "2026-12-10",
+     "evidence": "you must explicitly update your existing ALB HTTPS listeners or NLB TLS listeners to use a PQ-TLS security policy"
+    }
+   ]
+  },
+  {
+   "group": "Web, API and load balancer endpoints",
+   "id": "nlb",
+   "service": "Network Load Balancer",
+   "endpoint": "TLS listener",
+   "verdict": "setting",
+   "setting": "Listener security policy",
+   "pq_values": "Policies with PQ in the name, for example ELBSecurityPolicy-TLS13-1-2-Res-PQ-2025-09 (AWS recommended) or ELBSecurityPolicy-TLS13-1-2-Res-FIPS-PQ-2025-09",
+   "pq_short": "ELBSecurityPolicy-TLS13-1-2-Res-PQ-2025-09 (AWS recommended)",
+   "default": "Console: ELBSecurityPolicy-TLS13-1-2-Res-PQ-2025-09 (post-quantum). CLI, CloudFormation, CDK: ELBSecurityPolicy-2016-08 (not post-quantum)",
+   "detail": "Groups SecP256r1MLKEM768, SecP384r1MLKEM1024, X25519MLKEM768. Same PQ-2025-09 and FIPS-PQ-2025-09 policy names as ALB; the CNSA 2.0 policies are not listed for NLB. Existing listeners keep their policy until changed. Access logs record the key exchange. TCP listeners pass TLS through to the targets.",
+   "sources": [
+    {
+     "title": "NLB: security policies",
+     "url": "https://docs.aws.amazon.com/elasticloadbalancing/latest/network/describe-ssl-policies.html",
+     "checked": "2026-12-10",
+     "evidence": "The hybrid post-quantum policies support SecP256r1MLKEM768, SecP384r1MLKEM1024 and X25519MLKEM768 algorithms."
+    },
+    {
+     "title": "What's New, 21 Nov 2025: ALB and NLB post-quantum key exchange",
+     "url": "https://aws.amazon.com/about-aws/whats-new/2025/11/network-load-balancers-post-quantum-key-exchange-tls/",
+     "checked": "2026-12-10",
+     "evidence": "This opt-in feature introduces new TLS security policies with hybrid post-quantum key agreement"
+    }
+   ]
+  },
+  {
+   "group": "Web, API and load balancer endpoints",
+   "id": "clb",
+   "service": "Classic Load Balancer",
+   "endpoint": "HTTPS or SSL listener",
+   "verdict": "none",
+   "setting": "None",
+   "pq_values": "None",
+   "default": "Classical only",
+   "detail": "AWS states no post-quantum plan and points to migration to ALB or NLB.",
+   "sources": [
+    {
+     "title": "AWS: post-quantum confidentiality readiness",
+     "url": "https://aws.amazon.com/security/post-quantum-cryptography/aws-pq-readiness-confidentiality/",
+     "checked": "2026-12-10",
+     "evidence": "No PQC plan. Customers should migrate to Elastic Load Balancer (ELB)"
+    }
+   ]
+  },
+  {
+   "group": "Web, API and load balancer endpoints",
+   "id": "apigw-rest",
+   "service": "API Gateway",
+   "endpoint": "REST API, Regional or private, and their custom domains",
+   "verdict": "setting",
+   "setting": "Security policy (plus endpoint access mode)",
+   "pq_values": "SecurityPolicy_TLS13_1_2_PQ_2025_09, SecurityPolicy_TLS13_1_2_PFS_PQ_2025_09, SecurityPolicy_TLS13_1_2_FIPS_PFS_PQ_2025_09",
+   "pq_short": "SecurityPolicy_TLS13_1_2_PQ_2025_09",
+   "default": "Regional API: TLS_1_0. Private API: TLS_1_2. Custom domain: TLS_1_2. None post-quantum",
+   "detail": "Policies starting SecurityPolicy_ are enhanced policies and require endpoint access mode (BASIC or STRICT). A domain with an enhanced policy cannot use mutual TLS and cannot be mapped to an HTTP API. AWS does not name the hybrid groups on these pages. Whether TLS_1_0 or TLS_1_2 ever negotiate a hybrid group: not confirmed.",
+   "sources": [
+    {
+     "title": "API Gateway: supported security policies",
+     "url": "https://docs.aws.amazon.com/apigateway/latest/developerguide/apigateway-security-policies-list.html",
+     "checked": "2026-12-10",
+     "evidence": "Policies that contain PQ in the title use Post-Quantum Cryptography (PQC) to implement hybrid key exchange algorithms"
+    },
+    {
+     "title": "API Gateway: security policies for REST APIs",
+     "url": "https://docs.aws.amazon.com/apigateway/latest/developerguide/apigateway-security-policies.html",
+     "checked": "2026-12-10",
+     "evidence": "Use these policies for regulated workloads, advanced governance, or to use post-quantum cryptography."
+    },
+    {
+     "title": "API Gateway: security policy for a custom domain",
+     "url": "https://docs.aws.amazon.com/apigateway/latest/developerguide/apigateway-custom-domain-tls-version.html",
+     "checked": "2026-12-10",
+     "evidence": "You can't map an HTTP API to a domain name that uses an enhanced security policy."
+    }
+   ]
+  },
+  {
+   "group": "Web, API and load balancer endpoints",
+   "id": "apigw-edge",
+   "service": "API Gateway",
+   "endpoint": "REST API, edge-optimized, and edge-optimized custom domains",
+   "verdict": "not_confirmed",
+   "setting": "Security policy",
+   "pq_values": "None listed",
+   "default": "API: TLS_1_0. Custom domain: TLS_1_2",
+   "detail": "The edge-optimized policy table lists SecurityPolicy_TLS13_2025_EDGE, SecurityPolicy_TLS12_PFS_2025_EDGE, SecurityPolicy_TLS12_2018_EDGE, TLS_1_2 and TLS_1_0; none has PQ in the name. Whether the edge negotiates a hybrid group anyway is not stated and was not measured.",
+   "sources": [
+    {
+     "title": "API Gateway: supported security policies",
+     "url": "https://docs.aws.amazon.com/apigateway/latest/developerguide/apigateway-security-policies-list.html",
+     "checked": "2026-12-10",
+     "evidence": "Supported security policies for edge-optimized APIs and custom domain names (no PQ policy listed)"
+    }
+   ]
+  },
+  {
+   "group": "Web, API and load balancer endpoints",
+   "id": "apigw-http-ws",
+   "service": "API Gateway",
+   "endpoint": "HTTP API and WebSocket API",
+   "verdict": "not_confirmed",
+   "setting": "Security policy (fixed)",
+   "pq_values": "None listed",
+   "default": "TLS_1_2 (the only policy)",
+   "detail": "Only TLS_1_2 is supported and it cannot be changed. Whether it negotiates a hybrid group on TLS 1.3 is not stated and was not measured.",
+   "sources": [
+    {
+     "title": "API Gateway: security policies for REST APIs",
+     "url": "https://docs.aws.amazon.com/apigateway/latest/developerguide/apigateway-security-policies.html",
+     "checked": "2026-12-10",
+     "evidence": "API Gateway only supports the TLS_1_2 security policy for HTTP or WebSocket APIs."
+    }
+   ]
+  },
+  {
+   "group": "Web, API and load balancer endpoints",
+   "id": "cognito-domain",
+   "service": "Amazon Cognito",
+   "endpoint": "User pool custom domain",
+   "verdict": "on",
+   "setting": "Custom domain SecurityPolicy",
+   "pq_values": "TLS_V1_2_2021 (AWS recommended), TLS_V1_3_2025",
+   "default": "Not confirmed",
+   "detail": "Served through CloudFront. AWS lists this as transparent on its readiness page. The API reference calls TLS_V1_2_2021 and TLS_V1_3_2025 post-quantum-ready and does not say so for TLS_V1. Managed login (branding version 2) requires TLS_V1_2_2021 or higher. The default value when SecurityPolicy is omitted is not stated.",
+   "sources": [
+    {
+     "title": "Cognito API reference: CustomDomainConfigType",
+     "url": "https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_CustomDomainConfigType.html",
+     "checked": "2026-12-10",
+     "evidence": "TLS_V1_2_2021 (recommended): A post-quantum-ready policy which prefers TLS 1.3 but allows fallback to TLS 1.2"
+    },
+    {
+     "title": "Cognito: custom domain, setting the minimum TLS version",
+     "url": "https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-add-custom-domain.html",
+     "checked": "2026-12-10",
+     "evidence": "Custom domains that use managed login (branding version 2) require a minimum TLS version of TLS_V1_2_2021 or higher."
+    },
+    {
+     "title": "AWS: post-quantum confidentiality readiness",
+     "url": "https://aws.amazon.com/security/post-quantum-cryptography/aws-pq-readiness-confidentiality/",
+     "checked": "2026-12-10",
+     "evidence": "TLS policies that prefer hybrid PQ key exchange are available for custom user pool domains. Transparent."
+    }
+   ]
+  },
+  {
+   "group": "Web, API and load balancer endpoints",
+   "id": "appsync-domain",
+   "service": "AWS AppSync",
+   "endpoint": "GraphQL API and custom domain",
+   "verdict": "not_confirmed",
+   "setting": "Not documented",
+   "pq_values": "Not confirmed",
+   "default": "Not confirmed",
+   "detail": "The readiness page covers the AppSync control plane only. The custom domain guide does not mention post-quantum key exchange or a TLS policy.",
+   "sources": [
+    {
+     "title": "AppSync: custom domain names",
+     "url": "https://docs.aws.amazon.com/appsync/latest/devguide/custom-domain-name.html",
+     "checked": "2026-12-10",
+     "evidence": "No mention of post-quantum or ML-KEM."
+    }
+   ]
+  },
+  {
+   "group": "Web, API and load balancer endpoints",
+   "id": "lambda-url",
+   "service": "AWS Lambda",
+   "endpoint": "Function URL",
+   "verdict": "not_confirmed",
+   "setting": "Not documented",
+   "pq_values": "Not confirmed",
+   "default": "Not confirmed",
+   "detail": "Function URLs have no TLS policy setting in the guide read. Not measured.",
+   "sources": [
+    {
+     "title": "Lambda: creating and managing function URLs",
+     "url": "https://docs.aws.amazon.com/lambda/latest/dg/urls-configuration.html",
+     "checked": "2026-12-10",
+     "evidence": "No mention of post-quantum or ML-KEM."
+    }
+   ]
+  },
+  {
+   "group": "Web, API and load balancer endpoints",
+   "id": "iot-core",
+   "service": "AWS IoT Core",
+   "endpoint": "Device data endpoint and domain configurations",
+   "verdict": "not_confirmed",
+   "setting": "Domain configuration TLS security policy",
+   "pq_values": "None listed",
+   "default": "IoTSecurityPolicy_TLS13_1_2_2022_10 (outside GovCloud)",
+   "detail": "Listed policies: IoTSecurityPolicy_TLS13_1_3_2022_10, _TLS13_1_2_2022_10, _TLS12_1_2_2022_10, _TLS12_1_0_2016_01, _TLS12_1_0_2015_01 and _TLS13_1_2_2022_01. None is described as post-quantum. Not measured.",
+   "sources": [
+    {
+     "title": "IoT Core: configuring TLS settings in domain configurations",
+     "url": "https://docs.aws.amazon.com/iot/latest/developerguide/iot-endpoints-tls-config.html",
+     "checked": "2026-12-10",
+     "evidence": "the security policy will default to IoTSecurityPolicy_TLS13_1_2_2022_10 for all regions excluding AWS GovCloud (US)"
+    }
+   ]
+  },
+  {
+   "group": "Databases and search",
+   "id": "rds-mysql",
+   "service": "Amazon RDS for MySQL",
+   "endpoint": "Database connection",
+   "verdict": "upgrade",
+   "setting": "Engine version",
+   "pq_values": "MySQL 8.4.11 or later",
+   "default": "Classical only on earlier versions",
+   "detail": "8.4.11 adds X25519MLKEM768 and SecP256r1MLKEM768 for TLS 1.3 connections; clients that support them negotiate them with no setting. The session's group is in the ssl_named_group status.",
+   "sources": [
+    {
+     "title": "RDS for MySQL: supported versions, 8.4.11 release notes",
+     "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/MySQL.Concepts.VersionMgmt.html",
+     "checked": "2026-12-10",
+     "evidence": "Added support for post-quantum hybrid key exchange (X25519MLKEM768 and SecP256r1MLKEM768) for TLS 1.3 connections."
+    },
+    {
+     "title": "AWS: post-quantum confidentiality readiness",
+     "url": "https://aws.amazon.com/security/post-quantum-cryptography/aws-pq-readiness-confidentiality/",
+     "checked": "2026-12-10",
+     "evidence": "Opt in: Customers must upgrade database to at least MySQL version 8.4.11"
+    }
+   ]
+  },
+  {
+   "group": "Databases and search",
+   "id": "rds-mariadb",
+   "service": "Amazon RDS for MariaDB",
+   "endpoint": "Database connection",
+   "verdict": "upgrade",
+   "setting": "Engine version",
+   "pq_values": "MariaDB 12.3.3 or later",
+   "default": "Classical only on earlier versions",
+   "detail": "12.3.3 adds X25519MLKEM768 and SecP256r1MLKEM768 for TLS 1.3 connections; clients that support them negotiate them with no setting.",
+   "sources": [
+    {
+     "title": "RDS for MariaDB: supported versions, 12.3.3 release notes",
+     "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/MariaDB.Concepts.VersionMgmt.html",
+     "checked": "2026-12-10",
+     "evidence": "Added support for post-quantum hybrid key exchange (X25519MLKEM768 and SecP256r1MLKEM768) for TLS 1.3 connections."
+    },
+    {
+     "title": "AWS: post-quantum confidentiality readiness",
+     "url": "https://aws.amazon.com/security/post-quantum-cryptography/aws-pq-readiness-confidentiality/",
+     "checked": "2026-12-10",
+     "evidence": "Opt in: Customers must upgrade database to at least MariaDB version 12.3.3"
+    }
+   ]
+  },
+  {
+   "group": "Databases and search",
+   "id": "aurora-mysql",
+   "service": "Amazon Aurora MySQL",
+   "endpoint": "Database connection",
+   "verdict": "upgrade",
+   "setting": "Engine version",
+   "pq_values": "Aurora MySQL 8.4.8 or later",
+   "default": "Classical only on earlier versions",
+   "detail": "Aurora MySQL 8.4.8 (3 Sep 2026) adds X25519MLKEM768 and SecP256r1MLKEM768 for TLS 1.3 connections. The session's group is in the Aurora_ssl_named_group status variable.",
+   "sources": [
+    {
+     "title": "Aurora MySQL 8.4.8 release notes",
+     "url": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraMySQLReleaseNotes/AuroraMySQL.Updates.848.html",
+     "checked": "2026-12-10",
+     "evidence": "Added support for post-quantum hybrid key exchange (X25519MLKEM768 and SecP256r1MLKEM768) for TLS 1.3 connections."
+    }
+   ]
+  },
+  {
+   "group": "Databases and search",
+   "id": "rds-postgres",
+   "service": "Amazon RDS for PostgreSQL",
+   "endpoint": "Database connection",
+   "verdict": "upgrade",
+   "setting": "Engine version and ssl_groups parameter",
+   "pq_values": "PostgreSQL 18 or later with X25519MLKEM768 or SecP256r1MLKEM768 in ssl_groups",
+   "pq_short": "PostgreSQL 18+, ssl_groups with X25519MLKEM768",
+   "default": "ssl_groups = prime256v1:X25519 (not post-quantum)",
+   "detail": "ssl_groups is dynamic (no reboot). List order sets server preference. ML-KEM groups need TLS 1.3; set ssl_min_protocol_version to TLSv1.3 to enforce them.",
+   "sources": [
+    {
+     "title": "RDS for PostgreSQL: TLS key-exchange groups",
+     "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/PostgreSQL.Concepts.General.SSL.html",
+     "checked": "2026-12-10",
+     "evidence": "Default ssl_groups values (18): prime256v1:X25519. Allowlisted: X25519MLKEM768, SecP256r1MLKEM768, ..."
+    },
+    {
+     "title": "What's New, 24 Sep 2026: RDS for PostgreSQL post-quantum TLS key exchange",
+     "url": "https://aws.amazon.com/about-aws/whats-new/2026/09/postgresql-post-quantum-tls-key-exchange/",
+     "checked": "2026-12-10",
+     "evidence": "RDS for PostgreSQL versions 18 and higher support modification of the ssl_groups parameter."
+    }
+   ]
+  },
+  {
+   "group": "Databases and search",
+   "id": "aurora-postgres",
+   "service": "Amazon Aurora PostgreSQL",
+   "endpoint": "Database connection",
+   "verdict": "upgrade",
+   "setting": "Engine version and ssl_groups cluster parameter",
+   "pq_values": "Aurora PostgreSQL 18 or later with X25519MLKEM768 or SecP256r1MLKEM768 in ssl_groups",
+   "pq_short": "Aurora PostgreSQL 18+, ssl_groups with X25519MLKEM768",
+   "default": "ssl_groups = prime256v1:X25519 (not post-quantum)",
+   "detail": "Same parameter and allowlist as RDS for PostgreSQL, set in the cluster parameter group. ML-KEM groups need TLS 1.3.",
+   "sources": [
+    {
+     "title": "Aurora PostgreSQL: security, TLS key-exchange groups",
+     "url": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/AuroraPostgreSQL.Security.html",
+     "checked": "2026-12-10",
+     "evidence": "In Aurora PostgreSQL 18 and later, you can modify the ssl_groups cluster parameter"
+    }
+   ]
+  },
+  {
+   "group": "Databases and search",
+   "id": "documentdb",
+   "service": "Amazon DocumentDB",
+   "endpoint": "Database connection, instance-based clusters",
+   "verdict": "upgrade",
+   "setting": "Engine version",
+   "pq_values": "DocumentDB 8.0.3 or later, any tls value except disabled",
+   "default": "On from 8.0.3; classical only on earlier versions",
+   "detail": "Groups in preference order X25519MLKEM768, SecP256r1MLKEM768, SecP384r1MLKEM1024, TLS 1.3 only. Applies to instance-based clusters.",
+   "sources": [
+    {
+     "title": "DocumentDB: post-quantum key exchange",
+     "url": "https://docs.aws.amazon.com/documentdb/latest/devguide/security.encryption.ssl.html",
+     "checked": "2026-12-10",
+     "evidence": "Your cluster uses post-quantum key exchange by default for all tls parameter values except disabled."
+    }
+   ]
+  },
+  {
+   "group": "Databases and search",
+   "id": "opensearch",
+   "service": "Amazon OpenSearch Service",
+   "endpoint": "Domain HTTPS endpoint",
+   "verdict": "setting",
+   "setting": "TLSSecurityPolicy (domain endpoint options)",
+   "pq_values": "Policy-Min-TLS-1-2-FIPS-PQ-2026-10",
+   "default": "Not confirmed",
+   "detail": "The API reference describes this policy as TLS 1.2 to 1.3 with FIPS and post-quantum cipher suites. No non-FIPS post-quantum policy is listed. Whether Policy-Min-TLS-1-2-PFS-2023-10 negotiates a hybrid group on TLS 1.3 is not stated. No announcement or developer guide page found for this policy.",
+   "sources": [
+    {
+     "title": "OpenSearch Service API reference: DomainEndpointOptions",
+     "url": "https://docs.aws.amazon.com/opensearch-service/latest/APIReference/API_DomainEndpointOptions.html",
+     "checked": "2026-12-10",
+     "evidence": "Policy-Min-TLS-1-2-FIPS-PQ-2026-10: TLS security policy that supports TLS version 1.2 to TLS version 1.3 with FIPS and post-quantum cipher suites"
+    }
+   ]
+  },
+  {
+   "group": "Databases and search",
+   "id": "elasticache",
+   "service": "Amazon ElastiCache",
+   "endpoint": "Cache connection (in-transit encryption)",
+   "verdict": "not_confirmed",
+   "setting": "Not documented",
+   "pq_values": "Not confirmed",
+   "default": "Not confirmed",
+   "detail": "The readiness page covers the ElastiCache control plane only. The in-transit encryption guide does not mention post-quantum key exchange.",
+   "sources": [
+    {
+     "title": "ElastiCache: in-transit encryption",
+     "url": "https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/in-transit-encryption.html",
+     "checked": "2026-12-10",
+     "evidence": "No mention of post-quantum or ML-KEM."
+    }
+   ]
+  },
+  {
+   "group": "Databases and search",
+   "id": "msk",
+   "service": "Amazon MSK",
+   "endpoint": "Broker connection",
+   "verdict": "not_confirmed",
+   "setting": "Not documented",
+   "pq_values": "Not confirmed",
+   "default": "Not confirmed",
+   "detail": "The encryption guide does not mention post-quantum key exchange. MSK is not on the readiness page.",
+   "sources": [
+    {
+     "title": "MSK: encryption",
+     "url": "https://docs.aws.amazon.com/msk/latest/developerguide/msk-encryption.html",
+     "checked": "2026-12-10",
+     "evidence": "No mention of post-quantum or ML-KEM."
+    }
+   ]
+  },
+  {
+   "group": "File transfer and private networks",
+   "id": "transfer-sftp",
+   "service": "AWS Transfer Family",
+   "endpoint": "SFTP server",
+   "verdict": "setting",
+   "setting": "Server security policy",
+   "pq_values": "TransferSecurityPolicy-2025-03, TransferSecurityPolicy-FIPS-2025-03, TransferSecurityPolicy-AS2Restricted-2025-07",
+   "pq_short": "TransferSecurityPolicy-2025-03",
+   "default": "TransferSecurityPolicy-2024-01 (console, API, CLI); TransferSecurityPolicy-2018-11 (CloudFormation). Neither post-quantum",
+   "detail": "SSH key exchange, not TLS: mlkem768x25519-sha256, mlkem768nistp256-sha256, mlkem1024nistp384-sha384. The client picks the method, so the SFTP client must support and prefer one. FTPS and AS2 have no post-quantum option listed. TransferSecurityPolicy-SshAuditCompliant-2025-02 has no ML-KEM method.",
+   "sources": [
+    {
+     "title": "Transfer Family: hybrid post-quantum key exchange",
+     "url": "https://docs.aws.amazon.com/transfer/latest/userguide/post-quantum-security-policies.html",
+     "checked": "2026-12-10",
+     "evidence": "The SSH policy names that support post-quantum key exchange are TransferSecurityPolicy-2025-03 and TransferSecurityPolicy-FIPS-2025-03."
+    },
+    {
+     "title": "Transfer Family: security policies",
+     "url": "https://docs.aws.amazon.com/transfer/latest/userguide/security-policies.html",
+     "checked": "2026-12-10",
+     "evidence": "TransferSecurityPolicy-2024-01 is the default security policy attached to your server when creating a server using the console, API, or CLI."
+    }
+   ]
+  },
+  {
+   "group": "File transfer and private networks",
+   "id": "s2s-vpn",
+   "service": "AWS Site-to-Site VPN",
+   "endpoint": "IPsec tunnel",
+   "verdict": "setting",
+   "setting": "Tunnel options, additional key exchange rounds",
+   "pq_values": "IKEv2 with an extra phase 1 and phase 2 round permitting method 35 (ML-KEM-512), 36 (ML-KEM-768) or 37 (ML-KEM-1024)",
+   "pq_short": "Extra IKEv2 key exchange round with ML-KEM",
+   "default": "Not post-quantum; existing tunnels unchanged",
+   "detail": "RFC 9370 additional key exchanges, up to seven rounds. The customer gateway must support RFC 9370 and the chosen method; a required round the device lacks stops the tunnel coming up. Set with CreateVpnConnection or ModifyVpnTunnelOptions.",
+   "sources": [
+    {
+     "title": "Site-to-Site VPN: internetwork traffic privacy, post-quantum key exchange",
+     "url": "https://docs.aws.amazon.com/vpn/latest/s2svpn/data-protection.html",
+     "checked": "2026-12-10",
+     "evidence": "Existing tunnels don't change unless you configure these options."
+    },
+    {
+     "title": "What's New, 19 Nov 2026: Site-to-Site VPN post-quantum key exchanges",
+     "url": "https://aws.amazon.com/about-aws/whats-new/2026/11/site-to-site-vpn-post-quantum/",
+     "checked": "2026-12-10",
+     "evidence": "you can now configure post-quantum key exchange methods in your VPN tunnel options"
+    }
+   ]
+  }
+ ]
+}

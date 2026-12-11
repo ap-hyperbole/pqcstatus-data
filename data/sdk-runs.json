@@ -1,0 +1,76 @@
+[
+ {
+  "schema_version": 1,
+  "run_id": "2026-12-05T22:17:40+00:00",
+  "raw_file": "2026-12-05T221740Z.jsonl.gz",
+  "vantage": "GB",
+  "targets": 85,
+  "probes": 235,
+  "measured": 228,
+  "clients": 28,
+  "default_counts": {
+   "Classical only": 62,
+   "Hybrid ML-KEM": 81,
+   "Draft Kyber": 1
+  },
+  "confirmed_changes": {},
+  "pending_after_run": 0
+ },
+ {
+  "schema_version": 1,
+  "run_id": "2026-12-05T22:57:27+00:00",
+  "raw_file": "2026-12-05T225727Z.jsonl.gz",
+  "vantage": "GB",
+  "targets": 86,
+  "probes": 236,
+  "measured": 229,
+  "clients": 28,
+  "default_counts": {
+   "Classical only": 63,
+   "Hybrid ML-KEM": 81,
+   "Draft Kyber": 1
+  },
+  "confirmed_changes": {
+   "new": 1
+  },
+  "pending_after_run": 0
+ },
+ {
+  "schema_version": 1,
+  "run_id": "2026-12-06T19:09:10+00:00",
+  "raw_file": "2026-12-06T190910Z.jsonl.gz",
+  "vantage": "GB",
+  "targets": 98,
+  "probes": 269,
+  "measured": 260,
+  "clients": 28,
+  "default_counts": {
+   "Classical only": 81,
+   "Hybrid ML-KEM": 83,
+   "Draft Kyber": 1,
+   "Not measured": 1
+  },
+  "confirmed_changes": {
+   "new": 33
+  },
+  "pending_after_run": 0
+ },
+ {
+  "schema_version": 1,
+  "run_id": "2026-12-06T19:38:06+00:00",
+  "raw_file": "2026-12-06T193806Z.jsonl.gz",
+  "vantage": "GB",
+  "targets": 98,
+  "probes": 269,
+  "measured": 260,
+  "clients": 28,
+  "default_counts": {
+   "Classical only": 81,
+   "Hybrid ML-KEM": 83,
+   "Draft Kyber": 1,
+   "Not measured": 1
+  },
+  "confirmed_changes": {},
+  "pending_after_run": 0
+ }
+]

@@ -1,0 +1,2830 @@
+[
+ {
+  "schema_version": 1,
+  "run_id": "2026-12-05T20:42:17+00:00",
+  "raw_file": "2026-12-05T204217Z.jsonl.gz",
+  "vantage": "GB",
+  "openssl_version": "OpenSSL 3.6.1 27 Jan 2026 (Library: OpenSSL 3.6.1 27 Jan 2026)",
+  "botocore_version": "1.44.19",
+  "tests": [
+   "A",
+   "B",
+   "C"
+  ],
+  "hosts": 2201,
+  "handshakes": 15407,
+  "endpoint_list_size": 2201,
+  "partial": false,
+  "counts": {
+   "Hybrid": 1848,
+   "Mixed": 1,
+   "Classical only": 294,
+   "Unreachable": 58
+  },
+  "hybrid_pct_of_reachable": 86.2,
+  "by_service": {
+   "acm": {
+    "Hybrid": 78,
+    "Mixed": 0,
+    "Classical only": 0,
+    "Unreachable": 2
+   },
+   "acm-pca": {
+    "Hybrid": 76,
+    "Mixed": 0,
+    "Classical only": 2,
+    "Unreachable": 2
+   },
+   "api.ecr": {
+    "Hybrid": 72,
+    "Mixed": 0,
+    "Classical only": 0,
+    "Unreachable": 2
+   },
+   "apigateway": {
+    "Hybrid": 76,
+    "Mixed": 0,
+    "Classical only": 2,
+    "Unreachable": 2
+   },
+   "athena": {
+    "Hybrid": 0,
+    "Mixed": 0,
+    "Classical only": 78,
+    "Unreachable": 2
+   },
+   "bedrock-runtime": {
+    "Hybrid": 37,
+    "Mixed": 0,
+    "Classical only": 1,
+    "Unreachable": 1
+   },
+   "cloudformation": {
+    "Hybrid": 74,
+    "Mixed": 0,
+    "Classical only": 0,
+    "Unreachable": 2
+   },
+   "cloudtrail": {
+    "Hybrid": 72,
+    "Mixed": 0,
+    "Classical only": 2,
+    "Unreachable": 2
+   },
+   "cognito-idp": {
+    "Hybrid": 25,
+    "Mixed": 0,
+    "Classical only": 12,
+    "Unreachable": 1
+   },
+   "config": {
+    "Hybrid": 74,
+    "Mixed": 0,
+    "Classical only": 0,
+    "Unreachable": 2
+   },
+   "dynamodb": {
+    "Hybrid": 76,
+    "Mixed": 1,
+    "Classical only": 0,
+    "Unreachable": 2
+   },
+   "ec2": {
+    "Hybrid": 73,
+    "Mixed": 0,
+    "Classical only": 0,
+    "Unreachable": 2
+   },
+   "ecs": {
+    "Hybrid": 74,
+    "Mixed": 0,
+    "Classical only": 0,
+    "Unreachable": 2
+   },
+   "eks": {
+    "Hybrid": 39,
+    "Mixed": 0,
+    "Classical only": 35,
+    "Unreachable": 2
+   },
+   "events": {
+    "Hybrid": 78,
+    "Mixed": 0,
+    "Classical only": 0,
+    "Unreachable": 2
+   },
+   "glue": {
+    "Hybrid": 0,
+    "Mixed": 0,
+    "Classical only": 78,
+    "Unreachable": 2
+   },
+   "iam": {
+    "Hybrid": 3,
+    "Mixed": 0,
+    "Classical only": 0,
+    "Unreachable": 0
+   },
+   "kinesis": {
+    "Hybrid": 72,
+    "Mixed": 0,
+    "Classical only": 2,
+    "Unreachable": 2
+   },
+   "kms": {
+    "Hybrid": 132,
+    "Mixed": 0,
+    "Classical only": 0,
+    "Unreachable": 4
+   },
+   "lambda": {
+    "Hybrid": 2,
+    "Mixed": 0,
+    "Classical only": 70,
+    "Unreachable": 2
+   },
+   "logs": {
+    "Hybrid": 78,
+    "Mixed": 0,
+    "Classical only": 0,
+    "Unreachable": 2
+   },
+   "monitoring": {
+    "Hybrid": 74,
+    "Mixed": 0,
+    "Classical only": 0,
+    "Unreachable": 2
+   },
+   "organizations": {
+    "Hybrid": 2,
+    "Mixed": 0,
+    "Classical only": 0,
+    "Unreachable": 0
+   },
+   "rds": {
+    "Hybrid": 70,
+    "Mixed": 0,
+    "Classical only": 8,
+    "Unreachable": 2
+   },
+   "s3": {
+    "Hybrid": 66,
+    "Mixed": 0,
+    "Classical only": 0,
+    "Unreachable": 2
+   },
+   "secretsmanager": {
+    "Hybrid": 39,
+    "Mixed": 0,
+    "Classical only": 0,
+    "Unreachable": 2
+   },
+   "sns": {
+    "Hybrid": 78,
+    "Mixed": 0,
+    "Classical only": 0,
+    "Unreachable": 2
+   },
+   "sqs": {
+    "Hybrid": 76,
+    "Mixed": 0,
+    "Classical only": 2,
+    "Unreachable": 2
+   },
+   "ssm": {
+    "Hybrid": 78,
+    "Mixed": 0,
+    "Classical only": 0,
+    "Unreachable": 2
+   },
+   "states": {
+    "Hybrid": 78,
+    "Mixed": 0,
+    "Classical only": 0,
+    "Unreachable": 2
+   },
+   "sts": {
+    "Hybrid": 76,
+    "Mixed": 0,
+    "Classical only": 2,
+    "Unreachable": 2
+   }
+  },
+  "confirmed_changes": {},
+  "pending_after_run": 0
+ },
+ {
+  "schema_version": 1,
+  "run_id": "2026-12-09T21:42:15+00:00",
+  "raw_file": "2026-12-09T214215Z.jsonl.gz",
+  "vantage": "FR",
+  "openssl_version": "OpenSSL 3.5.10 1 Dec 2026 (Library: OpenSSL 3.5.10 1 Dec 2026)",
+  "botocore_version": "1.44.19",
+  "tests": [
+   "A",
+   "B",
+   "C"
+  ],
+  "hosts": 2201,
+  "handshakes": 15407,
+  "endpoint_list_size": 2201,
+  "partial": false,
+  "counts": {
+   "Hybrid": 1841,
+   "Mixed": 19,
+   "Classical only": 283,
+   "Unreachable": 58
+  },
+  "hybrid_pct_of_reachable": 85.9,
+  "by_service": {
+   "acm": {
+    "Hybrid": 77,
+    "Mixed": 1,
+    "Classical only": 0,
+    "Unreachable": 2
+   },
+   "acm-pca": {
+    "Hybrid": 75,
+    "Mixed": 1,
+    "Classical only": 2,
+    "Unreachable": 2
+   },
+   "api.ecr": {
+    "Hybrid": 72,
+    "Mixed": 0,
+    "Classical only": 0,
+    "Unreachable": 2
+   },
+   "apigateway": {
+    "Hybrid": 76,
+    "Mixed": 0,
+    "Classical only": 2,
+    "Unreachable": 2
+   },
+   "athena": {
+    "Hybrid": 0,
+    "Mixed": 0,
+    "Classical only": 78,
+    "Unreachable": 2
+   },
+   "bedrock-runtime": {
+    "Hybrid": 37,
+    "Mixed": 0,
+    "Classical only": 1,
+    "Unreachable": 1
+   },
+   "cloudformation": {
+    "Hybrid": 73,
+    "Mixed": 1,
+    "Classical only": 0,
+    "Unreachable": 2
+   },
+   "cloudtrail": {
+    "Hybrid": 72,
+    "Mixed": 0,
+    "Classical only": 2,
+    "Unreachable": 2
+   },
+   "cognito-idp": {
+    "Hybrid": 36,
+    "Mixed": 0,
+    "Classical only": 1,
+    "Unreachable": 1
+   },
+   "config": {
+    "Hybrid": 73,
+    "Mixed": 1,
+    "Classical only": 0,
+    "Unreachable": 2
+   },
+   "dynamodb": {
+    "Hybrid": 76,
+    "Mixed": 1,
+    "Classical only": 0,
+    "Unreachable": 2
+   },
+   "ec2": {
+    "Hybrid": 73,
+    "Mixed": 0,
+    "Classical only": 0,
+    "Unreachable": 2
+   },
+   "ecs": {
+    "Hybrid": 73,
+    "Mixed": 1,
+    "Classical only": 0,
+    "Unreachable": 2
+   },
+   "eks": {
+    "Hybrid": 38,
+    "Mixed": 1,
+    "Classical only": 35,
+    "Unreachable": 2
+   },
+   "events": {
+    "Hybrid": 78,
+    "Mixed": 0,
+    "Classical only": 0,
+    "Unreachable": 2
+   },
+   "glue": {
+    "Hybrid": 0,
+    "Mixed": 0,
+    "Classical only": 78,
+    "Unreachable": 2
+   },
+   "iam": {
+    "Hybrid": 3,
+    "Mixed": 0,
+    "Classical only": 0,
+    "Unreachable": 0
+   },
+   "kinesis": {
+    "Hybrid": 69,
+    "Mixed": 3,
+    "Classical only": 2,
+    "Unreachable": 2
+   },
+   "kms": {
+    "Hybrid": 131,
+    "Mixed": 1,
+    "Classical only": 0,
+    "Unreachable": 4
+   },
+   "lambda": {
+    "Hybrid": 2,
+    "Mixed": 0,
+    "Classical only": 70,
+    "Unreachable": 2
+   },
+   "logs": {
+    "Hybrid": 77,
+    "Mixed": 1,
+    "Classical only": 0,
+    "Unreachable": 2
+   },
+   "monitoring": {
+    "Hybrid": 71,
+    "Mixed": 3,
+    "Classical only": 0,
+    "Unreachable": 2
+   },
+   "organizations": {
+    "Hybrid": 2,
+    "Mixed": 0,
+    "Classical only": 0,
+    "Unreachable": 0
+   },
+   "rds": {
+    "Hybrid": 70,
+    "Mixed": 0,
+    "Classical only": 8,
+    "Unreachable": 2
+   },
+   "s3": {
+    "Hybrid": 66,
+    "Mixed": 0,
+    "Classical only": 0,
+    "Unreachable": 2
+   },
+   "secretsmanager": {
+    "Hybrid": 39,
+    "Mixed": 0,
+    "Classical only": 0,
+    "Unreachable": 2
+   },
+   "sns": {
+    "Hybrid": 78,
+    "Mixed": 0,
+    "Classical only": 0,
+    "Unreachable": 2
+   },
+   "sqs": {
+    "Hybrid": 75,
+    "Mixed": 1,
+    "Classical only": 2,
+    "Unreachable": 2
+   },
+   "ssm": {
+    "Hybrid": 78,
+    "Mixed": 0,
+    "Classical only": 0,
+    "Unreachable": 2
+   },
+   "states": {
+    "Hybrid": 76,
+    "Mixed": 2,
+    "Classical only": 0,
+    "Unreachable": 2
+   },
+   "sts": {
+    "Hybrid": 75,
+    "Mixed": 1,
+    "Classical only": 2,
+    "Unreachable": 2
+   }
+  },
+  "confirmed_changes": {},
+  "pending_after_run": 35
+ },
+ {
+  "schema_version": 1,
+  "run_id": "2026-12-09T23:23:48+00:00",
+  "raw_file": "2026-12-09T232348Z.jsonl.gz",
+  "vantage": "FR",
+  "openssl_version": "OpenSSL 3.5.10 1 Dec 2026 (Library: OpenSSL 3.5.10 1 Dec 2026)",
+  "botocore_version": "1.44.19",
+  "tests": [
+   "A",
+   "B",
+   "C"
+  ],
+  "hosts": 2201,
+  "handshakes": 15407,
+  "endpoint_list_size": 2201,
+  "partial": false,
+  "counts": {
+   "Hybrid": 1859,
+   "Mixed": 1,
+   "Classical only": 283,
+   "Unreachable": 58
+  },
+  "hybrid_pct_of_reachable": 86.7,
+  "by_service": {
+   "acm": {
+    "Hybrid": 78,
+    "Mixed": 0,
+    "Classical only": 0,
+    "Unreachable": 2
+   },
+   "acm-pca": {
+    "Hybrid": 76,
+    "Mixed": 0,
+    "Classical only": 2,
+    "Unreachable": 2
+   },
+   "api.ecr": {
+    "Hybrid": 72,
+    "Mixed": 0,
+    "Classical only": 0,
+    "Unreachable": 2
+   },
+   "apigateway": {
+    "Hybrid": 76,
+    "Mixed": 0,
+    "Classical only": 2,
+    "Unreachable": 2
+   },
+   "athena": {
+    "Hybrid": 0,
+    "Mixed": 0,
+    "Classical only": 78,
+    "Unreachable": 2
+   },
+   "bedrock-runtime": {
+    "Hybrid": 37,
+    "Mixed": 0,
+    "Classical only": 1,
+    "Unreachable": 1
+   },
+   "cloudformation": {
+    "Hybrid": 74,
+    "Mixed": 0,
+    "Classical only": 0,
+    "Unreachable": 2
+   },
+   "cloudtrail": {
+    "Hybrid": 72,
+    "Mixed": 0,
+    "Classical only": 2,
+    "Unreachable": 2
+   },
+   "cognito-idp": {
+    "Hybrid": 36,
+    "Mixed": 0,
+    "Classical only": 1,
+    "Unreachable": 1
+   },
+   "config": {
+    "Hybrid": 74,
+    "Mixed": 0,
+    "Classical only": 0,
+    "Unreachable": 2
+   },
+   "dynamodb": {
+    "Hybrid": 76,
+    "Mixed": 1,
+    "Classical only": 0,
+    "Unreachable": 2
+   },
+   "ec2": {
+    "Hybrid": 73,
+    "Mixed": 0,
+    "Classical only": 0,
+    "Unreachable": 2
+   },
+   "ecs": {
+    "Hybrid": 74,
+    "Mixed": 0,
+    "Classical only": 0,
+    "Unreachable": 2
+   },
+   "eks": {
+    "Hybrid": 39,
+    "Mixed": 0,
+    "Classical only": 35,
+    "Unreachable": 2
+   },
+   "events": {
+    "Hybrid": 78,
+    "Mixed": 0,
+    "Classical only": 0,
+    "Unreachable": 2
+   },
+   "glue": {
+    "Hybrid": 0,
+    "Mixed": 0,
+    "Classical only": 78,
+    "Unreachable": 2
+   },
+   "iam": {
+    "Hybrid": 3,
+    "Mixed": 0,
+    "Classical only": 0,
+    "Unreachable": 0
+   },
+   "kinesis": {
+    "Hybrid": 72,
+    "Mixed": 0,
+    "Classical only": 2,
+    "Unreachable": 2
+   },
+   "kms": {
+    "Hybrid": 132,
+    "Mixed": 0,
+    "Classical only": 0,
+    "Unreachable": 4
+   },
+   "lambda": {
+    "Hybrid": 2,
+    "Mixed": 0,
+    "Classical only": 70,
+    "Unreachable": 2
+   },
+   "logs": {
+    "Hybrid": 78,
+    "Mixed": 0,
+    "Classical only": 0,
+    "Unreachable": 2
+   },
+   "monitoring": {
+    "Hybrid": 74,
+    "Mixed": 0,
+    "Classical only": 0,
+    "Unreachable": 2
+   },
+   "organizations": {
+    "Hybrid": 2,
+    "Mixed": 0,
+    "Classical only": 0,
+    "Unreachable": 0
+   },
+   "rds": {
+    "Hybrid": 70,
+    "Mixed": 0,
+    "Classical only": 8,
+    "Unreachable": 2
+   },
+   "s3": {
+    "Hybrid": 66,
+    "Mixed": 0,
+    "Classical only": 0,
+    "Unreachable": 2
+   },
+   "secretsmanager": {
+    "Hybrid": 39,
+    "Mixed": 0,
+    "Classical only": 0,
+    "Unreachable": 2
+   },
+   "sns": {
+    "Hybrid": 78,
+    "Mixed": 0,
+    "Classical only": 0,
+    "Unreachable": 2
+   },
+   "sqs": {
+    "Hybrid": 76,
+    "Mixed": 0,
+    "Classical only": 2,
+    "Unreachable": 2
+   },
+   "ssm": {
+    "Hybrid": 78,
+    "Mixed": 0,
+    "Classical only": 0,
+    "Unreachable": 2
+   },
+   "states": {
+    "Hybrid": 78,
+    "Mixed": 0,
+    "Classical only": 0,
+    "Unreachable": 2
+   },
+   "sts": {
+    "Hybrid": 76,
+    "Mixed": 0,
+    "Classical only": 2,
+    "Unreachable": 2
+   }
+  },
+  "confirmed_changes": {
+   "upgrade": 11
+  },
+  "pending_after_run": 1
+ },
+ {
+  "schema_version": 1,
+  "run_id": "2026-12-10T04:07:14+00:00",
+  "raw_file": "2026-12-10T040714Z.jsonl.gz",
+  "vantage": "FR",
+  "openssl_version": "OpenSSL 3.5.10 1 Dec 2026 (Library: OpenSSL 3.5.10 1 Dec 2026)",
+  "botocore_version": "1.44.19",
+  "tests": [
+   "A",
+   "B",
+   "C"
+  ],
+  "hosts": 2201,
+  "handshakes": 15407,
+  "endpoint_list_size": 2201,
+  "partial": false,
+  "counts": {
+   "Hybrid": 1862,
+   "Mixed": 3,
+   "Classical only": 278,
+   "Unreachable": 58
+  },
+  "hybrid_pct_of_reachable": 86.9,
+  "by_service": {
+   "acm": {
+    "Hybrid": 78,
+    "Mixed": 0,
+    "Classical only": 0,
+    "Unreachable": 2
+   },
+   "acm-pca": {
+    "Hybrid": 76,
+    "Mixed": 0,
+    "Classical only": 2,
+    "Unreachable": 2
+   },
+   "api.ecr": {
+    "Hybrid": 72,
+    "Mixed": 0,
+    "Classical only": 0,
+    "Unreachable": 2
+   },
+   "apigateway": {
+    "Hybrid": 76,
+    "Mixed": 0,
+    "Classical only": 2,
+    "Unreachable": 2
+   },
+   "athena": {
+    "Hybrid": 0,
+    "Mixed": 0,
+    "Classical only": 78,
+    "Unreachable": 2
+   },
+   "bedrock-runtime": {
+    "Hybrid": 37,
+    "Mixed": 0,
+    "Classical only": 1,
+    "Unreachable": 1
+   },
+   "cloudformation": {
+    "Hybrid": 74,
+    "Mixed": 0,
+    "Classical only": 0,
+    "Unreachable": 2
+   },
+   "cloudtrail": {
+    "Hybrid": 72,
+    "Mixed": 0,
+    "Classical only": 2,
+    "Unreachable": 2
+   },
+   "cognito-idp": {
+    "Hybrid": 36,
+    "Mixed": 0,
+    "Classical only": 1,
+    "Unreachable": 1
+   },
+   "config": {
+    "Hybrid": 74,
+    "Mixed": 0,
+    "Classical only": 0,
+    "Unreachable": 2
+   },
+   "dynamodb": {
+    "Hybrid": 76,
+    "Mixed": 1,
+    "Classical only": 0,
+    "Unreachable": 2
+   },
+   "ec2": {
+    "Hybrid": 73,
+    "Mixed": 0,
+    "Classical only": 0,
+    "Unreachable": 2
+   },
+   "ecs": {
+    "Hybrid": 74,
+    "Mixed": 0,
+    "Classical only": 0,
+    "Unreachable": 2
+   },
+   "eks": {
+    "Hybrid": 39,
+    "Mixed": 0,
+    "Classical only": 35,
+    "Unreachable": 2
+   },
+   "events": {
+    "Hybrid": 78,
+    "Mixed": 0,
+    "Classical only": 0,
+    "Unreachable": 2
+   },
+   "glue": {
+    "Hybrid": 2,
+    "Mixed": 0,
+    "Classical only": 76,
+    "Unreachable": 2
+   },
+   "iam": {
+    "Hybrid": 3,
+    "Mixed": 0,
+    "Classical only": 0,
+    "Unreachable": 0
+   },
+   "kinesis": {
+    "Hybrid": 72,
+    "Mixed": 0,
+    "Classical only": 2,
+    "Unreachable": 2
+   },
+   "kms": {
+    "Hybrid": 132,
+    "Mixed": 0,
+    "Classical only": 0,
+    "Unreachable": 4
+   },
+   "lambda": {
+    "Hybrid": 4,
+    "Mixed": 1,
+    "Classical only": 67,
+    "Unreachable": 2
+   },
+   "logs": {
+    "Hybrid": 78,
+    "Mixed": 0,
+    "Classical only": 0,
+    "Unreachable": 2
+   },
+   "monitoring": {
+    "Hybrid": 74,
+    "Mixed": 0,
+    "Classical only": 0,
+    "Unreachable": 2
+   },
+   "organizations": {
+    "Hybrid": 2,
+    "Mixed": 0,
+    "Classical only": 0,
+    "Unreachable": 0
+   },
+   "rds": {
+    "Hybrid": 69,
+    "Mixed": 1,
+    "Classical only": 8,
+    "Unreachable": 2
+   },
+   "s3": {
+    "Hybrid": 66,
+    "Mixed": 0,
+    "Classical only": 0,
+    "Unreachable": 2
+   },
+   "secretsmanager": {
+    "Hybrid": 39,
+    "Mixed": 0,
+    "Classical only": 0,
+    "Unreachable": 2
+   },
+   "sns": {
+    "Hybrid": 78,
+    "Mixed": 0,
+    "Classical only": 0,
+    "Unreachable": 2
+   },
+   "sqs": {
+    "Hybrid": 76,
+    "Mixed": 0,
+    "Classical only": 2,
+    "Unreachable": 2
+   },
+   "ssm": {
+    "Hybrid": 78,
+    "Mixed": 0,
+    "Classical only": 0,
+    "Unreachable": 2
+   },
+   "states": {
+    "Hybrid": 78,
+    "Mixed": 0,
+    "Classical only": 0,
+    "Unreachable": 2
+   },
+   "sts": {
+    "Hybrid": 76,
+    "Mixed": 0,
+    "Classical only": 2,
+    "Unreachable": 2
+   }
+  },
+  "confirmed_changes": {
+   "change": 1
+  },
+  "pending_after_run": 6
+ },
+ {
+  "schema_version": 1,
+  "run_id": "2026-12-10T12:48:15+00:00",
+  "raw_file": "2026-12-10T124815Z.jsonl.gz",
+  "vantage": "FR",
+  "openssl_version": "OpenSSL 3.5.10 1 Dec 2026 (Library: OpenSSL 3.5.10 1 Dec 2026)",
+  "botocore_version": "1.44.19",
+  "tests": [
+   "A",
+   "B",
+   "C",
+   "E"
+  ],
+  "hosts": 2201,
+  "handshakes": 17608,
+  "endpoint_list_size": 2201,
+  "partial": false,
+  "counts": {
+   "Hybrid": 1869,
+   "Mixed": 1,
+   "Hybrid when requested": 0,
+   "No hybrid": 273,
+   "Classical only": 0,
+   "Unreachable": 58
+  },
+  "hybrid_pct_of_reachable": 87.2,
+  "hybrid_only_answered": 2143,
+  "by_service": {
+   "acm": {
+    "Hybrid": 78,
+    "Mixed": 0,
+    "Hybrid when requested": 0,
+    "No hybrid": 0,
+    "Classical only": 0,
+    "Unreachable": 2
+   },
+   "acm-pca": {
+    "Hybrid": 76,
+    "Mixed": 0,
+    "Hybrid when requested": 0,
+    "No hybrid": 2,
+    "Classical only": 0,
+    "Unreachable": 2
+   },
+   "api.ecr": {
+    "Hybrid": 72,
+    "Mixed": 0,
+    "Hybrid when requested": 0,
+    "No hybrid": 0,
+    "Classical only": 0,
+    "Unreachable": 2
+   },
+   "apigateway": {
+    "Hybrid": 76,
+    "Mixed": 0,
+    "Hybrid when requested": 0,
+    "No hybrid": 2,
+    "Classical only": 0,
+    "Unreachable": 2
+   },
+   "athena": {
+    "Hybrid": 0,
+    "Mixed": 0,
+    "Hybrid when requested": 0,
+    "No hybrid": 78,
+    "Classical only": 0,
+    "Unreachable": 2
+   },
+   "bedrock-runtime": {
+    "Hybrid": 37,
+    "Mixed": 0,
+    "Hybrid when requested": 0,
+    "No hybrid": 1,
+    "Classical only": 0,
+    "Unreachable": 1
+   },
+   "cloudformation": {
+    "Hybrid": 74,
+    "Mixed": 0,
+    "Hybrid when requested": 0,
+    "No hybrid": 0,
+    "Classical only": 0,
+    "Unreachable": 2
+   },
+   "cloudtrail": {
+    "Hybrid": 72,
+    "Mixed": 0,
+    "Hybrid when requested": 0,
+    "No hybrid": 2,
+    "Classical only": 0,
+    "Unreachable": 2
+   },
+   "cognito-idp": {
+    "Hybrid": 36,
+    "Mixed": 0,
+    "Hybrid when requested": 0,
+    "No hybrid": 1,
+    "Classical only": 0,
+    "Unreachable": 1
+   },
+   "config": {
+    "Hybrid": 74,
+    "Mixed": 0,
+    "Hybrid when requested": 0,
+    "No hybrid": 0,
+    "Classical only": 0,
+    "Unreachable": 2
+   },
+   "dynamodb": {
+    "Hybrid": 76,
+    "Mixed": 1,
+    "Hybrid when requested": 0,
+    "No hybrid": 0,
+    "Classical only": 0,
+    "Unreachable": 2
+   },
+   "ec2": {
+    "Hybrid": 73,
+    "Mixed": 0,
+    "Hybrid when requested": 0,
+    "No hybrid": 0,
+    "Classical only": 0,
+    "Unreachable": 2
+   },
+   "ecs": {
+    "Hybrid": 74,
+    "Mixed": 0,
+    "Hybrid when requested": 0,
+    "No hybrid": 0,
+    "Classical only": 0,
+    "Unreachable": 2
+   },
+   "eks": {
+    "Hybrid": 39,
+    "Mixed": 0,
+    "Hybrid when requested": 0,
+    "No hybrid": 35,
+    "Classical only": 0,
+    "Unreachable": 2
+   },
+   "events": {
+    "Hybrid": 78,
+    "Mixed": 0,
+    "Hybrid when requested": 0,
+    "No hybrid": 0,
+    "Classical only": 0,
+    "Unreachable": 2
+   },
+   "glue": {
+    "Hybrid": 8,
+    "Mixed": 0,
+    "Hybrid when requested": 0,
+    "No hybrid": 70,
+    "Classical only": 0,
+    "Unreachable": 2
+   },
+   "iam": {
+    "Hybrid": 3,
+    "Mixed": 0,
+    "Hybrid when requested": 0,
+    "No hybrid": 0,
+    "Classical only": 0,
+    "Unreachable": 0
+   },
+   "kinesis": {
+    "Hybrid": 72,
+    "Mixed": 0,
+    "Hybrid when requested": 0,
+    "No hybrid": 2,
+    "Classical only": 0,
+    "Unreachable": 2
+   },
+   "kms": {
+    "Hybrid": 132,
+    "Mixed": 0,
+    "Hybrid when requested": 0,
+    "No hybrid": 0,
+    "Classical only": 0,
+    "Unreachable": 4
+   },
+   "lambda": {
+    "Hybrid": 4,
+    "Mixed": 0,
+    "Hybrid when requested": 0,
+    "No hybrid": 68,
+    "Classical only": 0,
+    "Unreachable": 2
+   },
+   "logs": {
+    "Hybrid": 78,
+    "Mixed": 0,
+    "Hybrid when requested": 0,
+    "No hybrid": 0,
+    "Classical only": 0,
+    "Unreachable": 2
+   },
+   "monitoring": {
+    "Hybrid": 74,
+    "Mixed": 0,
+    "Hybrid when requested": 0,
+    "No hybrid": 0,
+    "Classical only": 0,
+    "Unreachable": 2
+   },
+   "organizations": {
+    "Hybrid": 2,
+    "Mixed": 0,
+    "Hybrid when requested": 0,
+    "No hybrid": 0,
+    "Classical only": 0,
+    "Unreachable": 0
+   },
+   "rds": {
+    "Hybrid": 70,
+    "Mixed": 0,
+    "Hybrid when requested": 0,
+    "No hybrid": 8,
+    "Classical only": 0,
+    "Unreachable": 2
+   },
+   "s3": {
+    "Hybrid": 66,
+    "Mixed": 0,
+    "Hybrid when requested": 0,
+    "No hybrid": 0,
+    "Classical only": 0,
+    "Unreachable": 2
+   },
+   "secretsmanager": {
+    "Hybrid": 39,
+    "Mixed": 0,
+    "Hybrid when requested": 0,
+    "No hybrid": 0,
+    "Classical only": 0,
+    "Unreachable": 2
+   },
+   "sns": {
+    "Hybrid": 78,
+    "Mixed": 0,
+    "Hybrid when requested": 0,
+    "No hybrid": 0,
+    "Classical only": 0,
+    "Unreachable": 2
+   },
+   "sqs": {
+    "Hybrid": 76,
+    "Mixed": 0,
+    "Hybrid when requested": 0,
+    "No hybrid": 2,
+    "Classical only": 0,
+    "Unreachable": 2
+   },
+   "ssm": {
+    "Hybrid": 78,
+    "Mixed": 0,
+    "Hybrid when requested": 0,
+    "No hybrid": 0,
+    "Classical only": 0,
+    "Unreachable": 2
+   },
+   "states": {
+    "Hybrid": 78,
+    "Mixed": 0,
+    "Hybrid when requested": 0,
+    "No hybrid": 0,
+    "Classical only": 0,
+    "Unreachable": 2
+   },
+   "sts": {
+    "Hybrid": 76,
+    "Mixed": 0,
+    "Hybrid when requested": 0,
+    "No hybrid": 2,
+    "Classical only": 0,
+    "Unreachable": 2
+   }
+  },
+  "confirmed_changes": {
+   "upgrade": 4
+  },
+  "pending_after_run": 6
+ },
+ {
+  "schema_version": 1,
+  "run_id": "2026-12-10T16:41:21+00:00",
+  "raw_file": "2026-12-10T164121Z.jsonl.gz",
+  "vantage": "FR",
+  "openssl_version": "OpenSSL 3.5.10 1 Dec 2026 (Library: OpenSSL 3.5.10 1 Dec 2026)",
+  "botocore_version": "1.44.19",
+  "tests": [
+   "A",
+   "B",
+   "C",
+   "E"
+  ],
+  "hosts": 2201,
+  "handshakes": 17608,
+  "endpoint_list_size": 2201,
+  "partial": false,
+  "counts": {
+   "Hybrid": 1867,
+   "Mixed": 3,
+   "Hybrid when requested": 0,
+   "No hybrid": 273,
+   "Classical only": 0,
+   "Unreachable": 58
+  },
+  "hybrid_pct_of_reachable": 87.1,
+  "hybrid_only_answered": 2143,
+  "by_service": {
+   "acm": {
+    "Hybrid": 78,
+    "Mixed": 0,
+    "Hybrid when requested": 0,
+    "No hybrid": 0,
+    "Classical only": 0,
+    "Unreachable": 2
+   },
+   "acm-pca": {
+    "Hybrid": 76,
+    "Mixed": 0,
+    "Hybrid when requested": 0,
+    "No hybrid": 2,
+    "Classical only": 0,
+    "Unreachable": 2
+   },
+   "api.ecr": {
+    "Hybrid": 72,
+    "Mixed": 0,
+    "Hybrid when requested": 0,
+    "No hybrid": 0,
+    "Classical only": 0,
+    "Unreachable": 2
+   },
+   "apigateway": {
+    "Hybrid": 76,
+    "Mixed": 0,
+    "Hybrid when requested": 0,
+    "No hybrid": 2,
+    "Classical only": 0,
+    "Unreachable": 2
+   },
+   "athena": {
+    "Hybrid": 0,
+    "Mixed": 0,
+    "Hybrid when requested": 0,
+    "No hybrid": 78,
+    "Classical only": 0,
+    "Unreachable": 2
+   },
+   "bedrock-runtime": {
+    "Hybrid": 37,
+    "Mixed": 0,
+    "Hybrid when requested": 0,
+    "No hybrid": 1,
+    "Classical only": 0,
+    "Unreachable": 1
+   },
+   "cloudformation": {
+    "Hybrid": 74,
+    "Mixed": 0,
+    "Hybrid when requested": 0,
+    "No hybrid": 0,
+    "Classical only": 0,
+    "Unreachable": 2
+   },
+   "cloudtrail": {
+    "Hybrid": 72,
+    "Mixed": 0,
+    "Hybrid when requested": 0,
+    "No hybrid": 2,
+    "Classical only": 0,
+    "Unreachable": 2
+   },
+   "cognito-idp": {
+    "Hybrid": 36,
+    "Mixed": 0,
+    "Hybrid when requested": 0,
+    "No hybrid": 1,
+    "Classical only": 0,
+    "Unreachable": 1
+   },
+   "config": {
+    "Hybrid": 74,
+    "Mixed": 0,
+    "Hybrid when requested": 0,
+    "No hybrid": 0,
+    "Classical only": 0,
+    "Unreachable": 2
+   },
+   "dynamodb": {
+    "Hybrid": 77,
+    "Mixed": 0,
+    "Hybrid when requested": 0,
+    "No hybrid": 0,
+    "Classical only": 0,
+    "Unreachable": 2
+   },
+   "ec2": {
+    "Hybrid": 73,
+    "Mixed": 0,
+    "Hybrid when requested": 0,
+    "No hybrid": 0,
+    "Classical only": 0,
+    "Unreachable": 2
+   },
+   "ecs": {
+    "Hybrid": 74,
+    "Mixed": 0,
+    "Hybrid when requested": 0,
+    "No hybrid": 0,
+    "Classical only": 0,
+    "Unreachable": 2
+   },
+   "eks": {
+    "Hybrid": 39,
+    "Mixed": 0,
+    "Hybrid when requested": 0,
+    "No hybrid": 35,
+    "Classical only": 0,
+    "Unreachable": 2
+   },
+   "events": {
+    "Hybrid": 78,
+    "Mixed": 0,
+    "Hybrid when requested": 0,
+    "No hybrid": 0,
+    "Classical only": 0,
+    "Unreachable": 2
+   },
+   "glue": {
+    "Hybrid": 8,
+    "Mixed": 0,
+    "Hybrid when requested": 0,
+    "No hybrid": 70,
+    "Classical only": 0,
+    "Unreachable": 2
+   },
+   "iam": {
+    "Hybrid": 2,
+    "Mixed": 1,
+    "Hybrid when requested": 0,
+    "No hybrid": 0,
+    "Classical only": 0,
+    "Unreachable": 0
+   },
+   "kinesis": {
+    "Hybrid": 72,
+    "Mixed": 0,
+    "Hybrid when requested": 0,
+    "No hybrid": 2,
+    "Classical only": 0,
+    "Unreachable": 2
+   },
+   "kms": {
+    "Hybrid": 131,
+    "Mixed": 1,
+    "Hybrid when requested": 0,
+    "No hybrid": 0,
+    "Classical only": 0,
+    "Unreachable": 4
+   },
+   "lambda": {
+    "Hybrid": 4,
+    "Mixed": 0,
+    "Hybrid when requested": 0,
+    "No hybrid": 68,
+    "Classical only": 0,
+    "Unreachable": 2
+   },
+   "logs": {
+    "Hybrid": 78,
+    "Mixed": 0,
+    "Hybrid when requested": 0,
+    "No hybrid": 0,
+    "Classical only": 0,
+    "Unreachable": 2
+   },
+   "monitoring": {
+    "Hybrid": 74,
+    "Mixed": 0,
+    "Hybrid when requested": 0,
+    "No hybrid": 0,
+    "Classical only": 0,
+    "Unreachable": 2
+   },
+   "organizations": {
+    "Hybrid": 2,
+    "Mixed": 0,
+    "Hybrid when requested": 0,
+    "No hybrid": 0,
+    "Classical only": 0,
+    "Unreachable": 0
+   },
+   "rds": {
+    "Hybrid": 70,
+    "Mixed": 0,
+    "Hybrid when requested": 0,
+    "No hybrid": 8,
+    "Classical only": 0,
+    "Unreachable": 2
+   },
+   "s3": {
+    "Hybrid": 66,
+    "Mixed": 0,
+    "Hybrid when requested": 0,
+    "No hybrid": 0,
+    "Classical only": 0,
+    "Unreachable": 2
+   },
+   "secretsmanager": {
+    "Hybrid": 39,
+    "Mixed": 0,
+    "Hybrid when requested": 0,
+    "No hybrid": 0,
+    "Classical only": 0,
+    "Unreachable": 2
+   },
+   "sns": {
+    "Hybrid": 78,
+    "Mixed": 0,
+    "Hybrid when requested": 0,
+    "No hybrid": 0,
+    "Classical only": 0,
+    "Unreachable": 2
+   },
+   "sqs": {
+    "Hybrid": 76,
+    "Mixed": 0,
+    "Hybrid when requested": 0,
+    "No hybrid": 2,
+    "Classical only": 0,
+    "Unreachable": 2
+   },
+   "ssm": {
+    "Hybrid": 78,
+    "Mixed": 0,
+    "Hybrid when requested": 0,
+    "No hybrid": 0,
+    "Classical only": 0,
+    "Unreachable": 2
+   },
+   "states": {
+    "Hybrid": 78,
+    "Mixed": 0,
+    "Hybrid when requested": 0,
+    "No hybrid": 0,
+    "Classical only": 0,
+    "Unreachable": 2
+   },
+   "sts": {
+    "Hybrid": 75,
+    "Mixed": 1,
+    "Hybrid when requested": 0,
+    "No hybrid": 2,
+    "Classical only": 0,
+    "Unreachable": 2
+   }
+  },
+  "confirmed_changes": {
+   "upgrade": 6
+  },
+  "pending_after_run": 6
+ },
+ {
+  "schema_version": 1,
+  "run_id": "2026-12-10T18:34:29+00:00",
+  "raw_file": "2026-12-10T183429Z.jsonl.gz",
+  "vantage": "FR",
+  "openssl_version": "OpenSSL 3.5.10 1 Dec 2026 (Library: OpenSSL 3.5.10 1 Dec 2026)",
+  "botocore_version": "1.44.19",
+  "tests": [
+   "A",
+   "B",
+   "C",
+   "E"
+  ],
+  "hosts": 2201,
+  "handshakes": 17608,
+  "endpoint_list_size": 2201,
+  "partial": false,
+  "counts": {
+   "Hybrid": 1865,
+   "Mixed": 5,
+   "Hybrid when requested": 0,
+   "No hybrid": 273,
+   "Classical only": 0,
+   "Unreachable": 58
+  },
+  "hybrid_pct_of_reachable": 87.0,
+  "hybrid_only_answered": 2143,
+  "by_service": {
+   "acm": {
+    "Hybrid": 78,
+    "Mixed": 0,
+    "Hybrid when requested": 0,
+    "No hybrid": 0,
+    "Classical only": 0,
+    "Unreachable": 2
+   },
+   "acm-pca": {
+    "Hybrid": 73,
+    "Mixed": 3,
+    "Hybrid when requested": 0,
+    "No hybrid": 2,
+    "Classical only": 0,
+    "Unreachable": 2
+   },
+   "api.ecr": {
+    "Hybrid": 72,
+    "Mixed": 0,
+    "Hybrid when requested": 0,
+    "No hybrid": 0,
+    "Classical only": 0,
+    "Unreachable": 2
+   },
+   "apigateway": {
+    "Hybrid": 76,
+    "Mixed": 0,
+    "Hybrid when requested": 0,
+    "No hybrid": 2,
+    "Classical only": 0,
+    "Unreachable": 2
+   },
+   "athena": {
+    "Hybrid": 0,
+    "Mixed": 0,
+    "Hybrid when requested": 0,
+    "No hybrid": 78,
+    "Classical only": 0,
+    "Unreachable": 2
+   },
+   "bedrock-runtime": {
+    "Hybrid": 37,
+    "Mixed": 0,
+    "Hybrid when requested": 0,
+    "No hybrid": 1,
+    "Classical only": 0,
+    "Unreachable": 1
+   },
+   "cloudformation": {
+    "Hybrid": 74,
+    "Mixed": 0,
+    "Hybrid when requested": 0,
+    "No hybrid": 0,
+    "Classical only": 0,
+    "Unreachable": 2
+   },
+   "cloudtrail": {
+    "Hybrid": 72,
+    "Mixed": 0,
+    "Hybrid when requested": 0,
+    "No hybrid": 2,
+    "Classical only": 0,
+    "Unreachable": 2
+   },
+   "cognito-idp": {
+    "Hybrid": 36,
+    "Mixed": 0,
+    "Hybrid when requested": 0,
+    "No hybrid": 1,
+    "Classical only": 0,
+    "Unreachable": 1
+   },
+   "config": {
+    "Hybrid": 74,
+    "Mixed": 0,
+    "Hybrid when requested": 0,
+    "No hybrid": 0,
+    "Classical only": 0,
+    "Unreachable": 2
+   },
+   "dynamodb": {
+    "Hybrid": 76,
+    "Mixed": 1,
+    "Hybrid when requested": 0,
+    "No hybrid": 0,
+    "Classical only": 0,
+    "Unreachable": 2
+   },
+   "ec2": {
+    "Hybrid": 73,
+    "Mixed": 0,
+    "Hybrid when requested": 0,
+    "No hybrid": 0,
+    "Classical only": 0,
+    "Unreachable": 2
+   },
+   "ecs": {
+    "Hybrid": 74,
+    "Mixed": 0,
+    "Hybrid when requested": 0,
+    "No hybrid": 0,
+    "Classical only": 0,
+    "Unreachable": 2
+   },
+   "eks": {
+    "Hybrid": 39,
+    "Mixed": 0,
+    "Hybrid when requested": 0,
+    "No hybrid": 35,
+    "Classical only": 0,
+    "Unreachable": 2
+   },
+   "events": {
+    "Hybrid": 78,
+    "Mixed": 0,
+    "Hybrid when requested": 0,
+    "No hybrid": 0,
+    "Classical only": 0,
+    "Unreachable": 2
+   },
+   "glue": {
+    "Hybrid": 7,
+    "Mixed": 1,
+    "Hybrid when requested": 0,
+    "No hybrid": 70,
+    "Classical only": 0,
+    "Unreachable": 2
+   },
+   "iam": {
+    "Hybrid": 3,
+    "Mixed": 0,
+    "Hybrid when requested": 0,
+    "No hybrid": 0,
+    "Classical only": 0,
+    "Unreachable": 0
+   },
+   "kinesis": {
+    "Hybrid": 72,
+    "Mixed": 0,
+    "Hybrid when requested": 0,
+    "No hybrid": 2,
+    "Classical only": 0,
+    "Unreachable": 2
+   },
+   "kms": {
+    "Hybrid": 132,
+    "Mixed": 0,
+    "Hybrid when requested": 0,
+    "No hybrid": 0,
+    "Classical only": 0,
+    "Unreachable": 4
+   },
+   "lambda": {
+    "Hybrid": 4,
+    "Mixed": 0,
+    "Hybrid when requested": 0,
+    "No hybrid": 68,
+    "Classical only": 0,
+    "Unreachable": 2
+   },
+   "logs": {
+    "Hybrid": 78,
+    "Mixed": 0,
+    "Hybrid when requested": 0,
+    "No hybrid": 0,
+    "Classical only": 0,
+    "Unreachable": 2
+   },
+   "monitoring": {
+    "Hybrid": 74,
+    "Mixed": 0,
+    "Hybrid when requested": 0,
+    "No hybrid": 0,
+    "Classical only": 0,
+    "Unreachable": 2
+   },
+   "organizations": {
+    "Hybrid": 2,
+    "Mixed": 0,
+    "Hybrid when requested": 0,
+    "No hybrid": 0,
+    "Classical only": 0,
+    "Unreachable": 0
+   },
+   "rds": {
+    "Hybrid": 70,
+    "Mixed": 0,
+    "Hybrid when requested": 0,
+    "No hybrid": 8,
+    "Classical only": 0,
+    "Unreachable": 2
+   },
+   "s3": {
+    "Hybrid": 66,
+    "Mixed": 0,
+    "Hybrid when requested": 0,
+    "No hybrid": 0,
+    "Classical only": 0,
+    "Unreachable": 2
+   },
+   "secretsmanager": {
+    "Hybrid": 39,
+    "Mixed": 0,
+    "Hybrid when requested": 0,
+    "No hybrid": 0,
+    "Classical only": 0,
+    "Unreachable": 2
+   },
+   "sns": {
+    "Hybrid": 78,
+    "Mixed": 0,
+    "Hybrid when requested": 0,
+    "No hybrid": 0,
+    "Classical only": 0,
+    "Unreachable": 2
+   },
+   "sqs": {
+    "Hybrid": 76,
+    "Mixed": 0,
+    "Hybrid when requested": 0,
+    "No hybrid": 2,
+    "Classical only": 0,
+    "Unreachable": 2
+   },
+   "ssm": {
+    "Hybrid": 78,
+    "Mixed": 0,
+    "Hybrid when requested": 0,
+    "No hybrid": 0,
+    "Classical only": 0,
+    "Unreachable": 2
+   },
+   "states": {
+    "Hybrid": 78,
+    "Mixed": 0,
+    "Hybrid when requested": 0,
+    "No hybrid": 0,
+    "Classical only": 0,
+    "Unreachable": 2
+   },
+   "sts": {
+    "Hybrid": 76,
+    "Mixed": 0,
+    "Hybrid when requested": 0,
+    "No hybrid": 2,
+    "Classical only": 0,
+    "Unreachable": 2
+   }
+  },
+  "confirmed_changes": {},
+  "pending_after_run": 4
+ },
+ {
+  "schema_version": 1,
+  "run_id": "2026-12-10T18:55:05+00:00",
+  "raw_file": "2026-12-10T185505Z.jsonl.gz",
+  "vantage": "FR",
+  "openssl_version": "OpenSSL 3.5.10 1 Dec 2026 (Library: OpenSSL 3.5.10 1 Dec 2026)",
+  "botocore_version": "1.44.19",
+  "tests": [
+   "A",
+   "B",
+   "C",
+   "E"
+  ],
+  "hosts": 2201,
+  "handshakes": 17608,
+  "endpoint_list_size": 2201,
+  "partial": false,
+  "counts": {
+   "Hybrid": 1869,
+   "Mixed": 3,
+   "Hybrid when requested": 0,
+   "No hybrid": 271,
+   "Classical only": 0,
+   "Unreachable": 58
+  },
+  "hybrid_pct_of_reachable": 87.2,
+  "hybrid_only_answered": 2143,
+  "by_service": {
+   "acm": {
+    "Hybrid": 78,
+    "Mixed": 0,
+    "Hybrid when requested": 0,
+    "No hybrid": 0,
+    "Classical only": 0,
+    "Unreachable": 2
+   },
+   "acm-pca": {
+    "Hybrid": 76,
+    "Mixed": 0,
+    "Hybrid when requested": 0,
+    "No hybrid": 2,
+    "Classical only": 0,
+    "Unreachable": 2
+   },
+   "api.ecr": {
+    "Hybrid": 72,
+    "Mixed": 0,
+    "Hybrid when requested": 0,
+    "No hybrid": 0,
+    "Classical only": 0,
+    "Unreachable": 2
+   },
+   "apigateway": {
+    "Hybrid": 76,
+    "Mixed": 0,
+    "Hybrid when requested": 0,
+    "No hybrid": 2,
+    "Classical only": 0,
+    "Unreachable": 2
+   },
+   "athena": {
+    "Hybrid": 0,
+    "Mixed": 0,
+    "Hybrid when requested": 0,
+    "No hybrid": 78,
+    "Classical only": 0,
+    "Unreachable": 2
+   },
+   "bedrock-runtime": {
+    "Hybrid": 37,
+    "Mixed": 0,
+    "Hybrid when requested": 0,
+    "No hybrid": 1,
+    "Classical only": 0,
+    "Unreachable": 1
+   },
+   "cloudformation": {
+    "Hybrid": 74,
+    "Mixed": 0,
+    "Hybrid when requested": 0,
+    "No hybrid": 0,
+    "Classical only": 0,
+    "Unreachable": 2
+   },
+   "cloudtrail": {
+    "Hybrid": 72,
+    "Mixed": 0,
+    "Hybrid when requested": 0,
+    "No hybrid": 2,
+    "Classical only": 0,
+    "Unreachable": 2
+   },
+   "cognito-idp": {
+    "Hybrid": 36,
+    "Mixed": 0,
+    "Hybrid when requested": 0,
+    "No hybrid": 1,
+    "Classical only": 0,
+    "Unreachable": 1
+   },
+   "config": {
+    "Hybrid": 74,
+    "Mixed": 0,
+    "Hybrid when requested": 0,
+    "No hybrid": 0,
+    "Classical only": 0,
+    "Unreachable": 2
+   },
+   "dynamodb": {
+    "Hybrid": 77,
+    "Mixed": 0,
+    "Hybrid when requested": 0,
+    "No hybrid": 0,
+    "Classical only": 0,
+    "Unreachable": 2
+   },
+   "ec2": {
+    "Hybrid": 73,
+    "Mixed": 0,
+    "Hybrid when requested": 0,
+    "No hybrid": 0,
+    "Classical only": 0,
+    "Unreachable": 2
+   },
+   "ecs": {
+    "Hybrid": 74,
+    "Mixed": 0,
+    "Hybrid when requested": 0,
+    "No hybrid": 0,
+    "Classical only": 0,
+    "Unreachable": 2
+   },
+   "eks": {
+    "Hybrid": 38,
+    "Mixed": 1,
+    "Hybrid when requested": 0,
+    "No hybrid": 35,
+    "Classical only": 0,
+    "Unreachable": 2
+   },
+   "events": {
+    "Hybrid": 78,
+    "Mixed": 0,
+    "Hybrid when requested": 0,
+    "No hybrid": 0,
+    "Classical only": 0,
+    "Unreachable": 2
+   },
+   "glue": {
+    "Hybrid": 8,
+    "Mixed": 0,
+    "Hybrid when requested": 0,
+    "No hybrid": 70,
+    "Classical only": 0,
+    "Unreachable": 2
+   },
+   "iam": {
+    "Hybrid": 3,
+    "Mixed": 0,
+    "Hybrid when requested": 0,
+    "No hybrid": 0,
+    "Classical only": 0,
+    "Unreachable": 0
+   },
+   "kinesis": {
+    "Hybrid": 72,
+    "Mixed": 0,
+    "Hybrid when requested": 0,
+    "No hybrid": 2,
+    "Classical only": 0,
+    "Unreachable": 2
+   },
+   "kms": {
+    "Hybrid": 132,
+    "Mixed": 0,
+    "Hybrid when requested": 0,
+    "No hybrid": 0,
+    "Classical only": 0,
+    "Unreachable": 4
+   },
+   "lambda": {
+    "Hybrid": 4,
+    "Mixed": 2,
+    "Hybrid when requested": 0,
+    "No hybrid": 66,
+    "Classical only": 0,
+    "Unreachable": 2
+   },
+   "logs": {
+    "Hybrid": 78,
+    "Mixed": 0,
+    "Hybrid when requested": 0,
+    "No hybrid": 0,
+    "Classical only": 0,
+    "Unreachable": 2
+   },
+   "monitoring": {
+    "Hybrid": 74,
+    "Mixed": 0,
+    "Hybrid when requested": 0,
+    "No hybrid": 0,
+    "Classical only": 0,
+    "Unreachable": 2
+   },
+   "organizations": {
+    "Hybrid": 2,
+    "Mixed": 0,
+    "Hybrid when requested": 0,
+    "No hybrid": 0,
+    "Classical only": 0,
+    "Unreachable": 0
+   },
+   "rds": {
+    "Hybrid": 70,
+    "Mixed": 0,
+    "Hybrid when requested": 0,
+    "No hybrid": 8,
+    "Classical only": 0,
+    "Unreachable": 2
+   },
+   "s3": {
+    "Hybrid": 66,
+    "Mixed": 0,
+    "Hybrid when requested": 0,
+    "No hybrid": 0,
+    "Classical only": 0,
+    "Unreachable": 2
+   },
+   "secretsmanager": {
+    "Hybrid": 39,
+    "Mixed": 0,
+    "Hybrid when requested": 0,
+    "No hybrid": 0,
+    "Classical only": 0,
+    "Unreachable": 2
+   },
+   "sns": {
+    "Hybrid": 78,
+    "Mixed": 0,
+    "Hybrid when requested": 0,
+    "No hybrid": 0,
+    "Classical only": 0,
+    "Unreachable": 2
+   },
+   "sqs": {
+    "Hybrid": 76,
+    "Mixed": 0,
+    "Hybrid when requested": 0,
+    "No hybrid": 2,
+    "Classical only": 0,
+    "Unreachable": 2
+   },
+   "ssm": {
+    "Hybrid": 78,
+    "Mixed": 0,
+    "Hybrid when requested": 0,
+    "No hybrid": 0,
+    "Classical only": 0,
+    "Unreachable": 2
+   },
+   "states": {
+    "Hybrid": 78,
+    "Mixed": 0,
+    "Hybrid when requested": 0,
+    "No hybrid": 0,
+    "Classical only": 0,
+    "Unreachable": 2
+   },
+   "sts": {
+    "Hybrid": 76,
+    "Mixed": 0,
+    "Hybrid when requested": 0,
+    "No hybrid": 2,
+    "Classical only": 0,
+    "Unreachable": 2
+   }
+  },
+  "confirmed_changes": {},
+  "pending_after_run": 5
+ },
+ {
+  "schema_version": 1,
+  "run_id": "2026-12-10T19:29:54+00:00",
+  "raw_file": "2026-12-10T192954Z.jsonl.gz",
+  "vantage": "FR",
+  "openssl_version": "OpenSSL 3.5.10 1 Dec 2026 (Library: OpenSSL 3.5.10 1 Dec 2026)",
+  "botocore_version": "1.44.19",
+  "tests": [
+   "A",
+   "B",
+   "C",
+   "E"
+  ],
+  "hosts": 2201,
+  "handshakes": 17608,
+  "endpoint_list_size": 2201,
+  "partial": false,
+  "counts": {
+   "Hybrid": 1869,
+   "Mixed": 2,
+   "Hybrid when requested": 0,
+   "No hybrid": 272,
+   "Classical only": 0,
+   "Unreachable": 58
+  },
+  "hybrid_pct_of_reachable": 87.2,
+  "hybrid_only_answered": 2143,
+  "by_service": {
+   "acm": {
+    "Hybrid": 78,
+    "Mixed": 0,
+    "Hybrid when requested": 0,
+    "No hybrid": 0,
+    "Classical only": 0,
+    "Unreachable": 2
+   },
+   "acm-pca": {
+    "Hybrid": 76,
+    "Mixed": 0,
+    "Hybrid when requested": 0,
+    "No hybrid": 2,
+    "Classical only": 0,
+    "Unreachable": 2
+   },
+   "api.ecr": {
+    "Hybrid": 72,
+    "Mixed": 0,
+    "Hybrid when requested": 0,
+    "No hybrid": 0,
+    "Classical only": 0,
+    "Unreachable": 2
+   },
+   "apigateway": {
+    "Hybrid": 76,
+    "Mixed": 0,
+    "Hybrid when requested": 0,
+    "No hybrid": 2,
+    "Classical only": 0,
+    "Unreachable": 2
+   },
+   "athena": {
+    "Hybrid": 0,
+    "Mixed": 0,
+    "Hybrid when requested": 0,
+    "No hybrid": 78,
+    "Classical only": 0,
+    "Unreachable": 2
+   },
+   "bedrock-runtime": {
+    "Hybrid": 37,
+    "Mixed": 0,
+    "Hybrid when requested": 0,
+    "No hybrid": 1,
+    "Classical only": 0,
+    "Unreachable": 1
+   },
+   "cloudformation": {
+    "Hybrid": 74,
+    "Mixed": 0,
+    "Hybrid when requested": 0,
+    "No hybrid": 0,
+    "Classical only": 0,
+    "Unreachable": 2
+   },
+   "cloudtrail": {
+    "Hybrid": 72,
+    "Mixed": 0,
+    "Hybrid when requested": 0,
+    "No hybrid": 2,
+    "Classical only": 0,
+    "Unreachable": 2
+   },
+   "cognito-idp": {
+    "Hybrid": 36,
+    "Mixed": 0,
+    "Hybrid when requested": 0,
+    "No hybrid": 1,
+    "Classical only": 0,
+    "Unreachable": 1
+   },
+   "config": {
+    "Hybrid": 74,
+    "Mixed": 0,
+    "Hybrid when requested": 0,
+    "No hybrid": 0,
+    "Classical only": 0,
+    "Unreachable": 2
+   },
+   "dynamodb": {
+    "Hybrid": 76,
+    "Mixed": 1,
+    "Hybrid when requested": 0,
+    "No hybrid": 0,
+    "Classical only": 0,
+    "Unreachable": 2
+   },
+   "ec2": {
+    "Hybrid": 73,
+    "Mixed": 0,
+    "Hybrid when requested": 0,
+    "No hybrid": 0,
+    "Classical only": 0,
+    "Unreachable": 2
+   },
+   "ecs": {
+    "Hybrid": 74,
+    "Mixed": 0,
+    "Hybrid when requested": 0,
+    "No hybrid": 0,
+    "Classical only": 0,
+    "Unreachable": 2
+   },
+   "eks": {
+    "Hybrid": 39,
+    "Mixed": 0,
+    "Hybrid when requested": 0,
+    "No hybrid": 35,
+    "Classical only": 0,
+    "Unreachable": 2
+   },
+   "events": {
+    "Hybrid": 78,
+    "Mixed": 0,
+    "Hybrid when requested": 0,
+    "No hybrid": 0,
+    "Classical only": 0,
+    "Unreachable": 2
+   },
+   "glue": {
+    "Hybrid": 8,
+    "Mixed": 0,
+    "Hybrid when requested": 0,
+    "No hybrid": 70,
+    "Classical only": 0,
+    "Unreachable": 2
+   },
+   "iam": {
+    "Hybrid": 3,
+    "Mixed": 0,
+    "Hybrid when requested": 0,
+    "No hybrid": 0,
+    "Classical only": 0,
+    "Unreachable": 0
+   },
+   "kinesis": {
+    "Hybrid": 72,
+    "Mixed": 0,
+    "Hybrid when requested": 0,
+    "No hybrid": 2,
+    "Classical only": 0,
+    "Unreachable": 2
+   },
+   "kms": {
+    "Hybrid": 132,
+    "Mixed": 0,
+    "Hybrid when requested": 0,
+    "No hybrid": 0,
+    "Classical only": 0,
+    "Unreachable": 4
+   },
+   "lambda": {
+    "Hybrid": 4,
+    "Mixed": 1,
+    "Hybrid when requested": 0,
+    "No hybrid": 67,
+    "Classical only": 0,
+    "Unreachable": 2
+   },
+   "logs": {
+    "Hybrid": 78,
+    "Mixed": 0,
+    "Hybrid when requested": 0,
+    "No hybrid": 0,
+    "Classical only": 0,
+    "Unreachable": 2
+   },
+   "monitoring": {
+    "Hybrid": 74,
+    "Mixed": 0,
+    "Hybrid when requested": 0,
+    "No hybrid": 0,
+    "Classical only": 0,
+    "Unreachable": 2
+   },
+   "organizations": {
+    "Hybrid": 2,
+    "Mixed": 0,
+    "Hybrid when requested": 0,
+    "No hybrid": 0,
+    "Classical only": 0,
+    "Unreachable": 0
+   },
+   "rds": {
+    "Hybrid": 70,
+    "Mixed": 0,
+    "Hybrid when requested": 0,
+    "No hybrid": 8,
+    "Classical only": 0,
+    "Unreachable": 2
+   },
+   "s3": {
+    "Hybrid": 66,
+    "Mixed": 0,
+    "Hybrid when requested": 0,
+    "No hybrid": 0,
+    "Classical only": 0,
+    "Unreachable": 2
+   },
+   "secretsmanager": {
+    "Hybrid": 39,
+    "Mixed": 0,
+    "Hybrid when requested": 0,
+    "No hybrid": 0,
+    "Classical only": 0,
+    "Unreachable": 2
+   },
+   "sns": {
+    "Hybrid": 78,
+    "Mixed": 0,
+    "Hybrid when requested": 0,
+    "No hybrid": 0,
+    "Classical only": 0,
+    "Unreachable": 2
+   },
+   "sqs": {
+    "Hybrid": 76,
+    "Mixed": 0,
+    "Hybrid when requested": 0,
+    "No hybrid": 2,
+    "Classical only": 0,
+    "Unreachable": 2
+   },
+   "ssm": {
+    "Hybrid": 78,
+    "Mixed": 0,
+    "Hybrid when requested": 0,
+    "No hybrid": 0,
+    "Classical only": 0,
+    "Unreachable": 2
+   },
+   "states": {
+    "Hybrid": 78,
+    "Mixed": 0,
+    "Hybrid when requested": 0,
+    "No hybrid": 0,
+    "Classical only": 0,
+    "Unreachable": 2
+   },
+   "sts": {
+    "Hybrid": 76,
+    "Mixed": 0,
+    "Hybrid when requested": 0,
+    "No hybrid": 2,
+    "Classical only": 0,
+    "Unreachable": 2
+   }
+  },
+  "confirmed_changes": {
+   "upgrade": 1
+  },
+  "pending_after_run": 1
+ },
+ {
+  "schema_version": 1,
+  "run_id": "2026-12-11T04:01:04+00:00",
+  "raw_file": "2026-12-11T040104Z.jsonl.gz",
+  "vantage": "FR",
+  "openssl_version": "OpenSSL 3.5.10 1 Dec 2026 (Library: OpenSSL 3.5.10 1 Dec 2026)",
+  "botocore_version": "1.44.19",
+  "tests": [
+   "A",
+   "B",
+   "C",
+   "E"
+  ],
+  "hosts": 2201,
+  "handshakes": 17608,
+  "endpoint_list_size": 2201,
+  "partial": false,
+  "counts": {
+   "Hybrid": 1901,
+   "Mixed": 0,
+   "Hybrid when requested": 0,
+   "No hybrid": 242,
+   "Classical only": 0,
+   "Unreachable": 58
+  },
+  "hybrid_pct_of_reachable": 88.7,
+  "hybrid_only_answered": 2143,
+  "by_service": {
+   "acm": {
+    "Hybrid": 78,
+    "Mixed": 0,
+    "Hybrid when requested": 0,
+    "No hybrid": 0,
+    "Classical only": 0,
+    "Unreachable": 2
+   },
+   "acm-pca": {
+    "Hybrid": 76,
+    "Mixed": 0,
+    "Hybrid when requested": 0,
+    "No hybrid": 2,
+    "Classical only": 0,
+    "Unreachable": 2
+   },
+   "api.ecr": {
+    "Hybrid": 72,
+    "Mixed": 0,
+    "Hybrid when requested": 0,
+    "No hybrid": 0,
+    "Classical only": 0,
+    "Unreachable": 2
+   },
+   "apigateway": {
+    "Hybrid": 76,
+    "Mixed": 0,
+    "Hybrid when requested": 0,
+    "No hybrid": 2,
+    "Classical only": 0,
+    "Unreachable": 2
+   },
+   "athena": {
+    "Hybrid": 0,
+    "Mixed": 0,
+    "Hybrid when requested": 0,
+    "No hybrid": 78,
+    "Classical only": 0,
+    "Unreachable": 2
+   },
+   "bedrock-runtime": {
+    "Hybrid": 37,
+    "Mixed": 0,
+    "Hybrid when requested": 0,
+    "No hybrid": 1,
+    "Classical only": 0,
+    "Unreachable": 1
+   },
+   "cloudformation": {
+    "Hybrid": 74,
+    "Mixed": 0,
+    "Hybrid when requested": 0,
+    "No hybrid": 0,
+    "Classical only": 0,
+    "Unreachable": 2
+   },
+   "cloudtrail": {
+    "Hybrid": 72,
+    "Mixed": 0,
+    "Hybrid when requested": 0,
+    "No hybrid": 2,
+    "Classical only": 0,
+    "Unreachable": 2
+   },
+   "cognito-idp": {
+    "Hybrid": 36,
+    "Mixed": 0,
+    "Hybrid when requested": 0,
+    "No hybrid": 1,
+    "Classical only": 0,
+    "Unreachable": 1
+   },
+   "config": {
+    "Hybrid": 74,
+    "Mixed": 0,
+    "Hybrid when requested": 0,
+    "No hybrid": 0,
+    "Classical only": 0,
+    "Unreachable": 2
+   },
+   "dynamodb": {
+    "Hybrid": 77,
+    "Mixed": 0,
+    "Hybrid when requested": 0,
+    "No hybrid": 0,
+    "Classical only": 0,
+    "Unreachable": 2
+   },
+   "ec2": {
+    "Hybrid": 73,
+    "Mixed": 0,
+    "Hybrid when requested": 0,
+    "No hybrid": 0,
+    "Classical only": 0,
+    "Unreachable": 2
+   },
+   "ecs": {
+    "Hybrid": 74,
+    "Mixed": 0,
+    "Hybrid when requested": 0,
+    "No hybrid": 0,
+    "Classical only": 0,
+    "Unreachable": 2
+   },
+   "eks": {
+    "Hybrid": 39,
+    "Mixed": 0,
+    "Hybrid when requested": 0,
+    "No hybrid": 35,
+    "Classical only": 0,
+    "Unreachable": 2
+   },
+   "events": {
+    "Hybrid": 78,
+    "Mixed": 0,
+    "Hybrid when requested": 0,
+    "No hybrid": 0,
+    "Classical only": 0,
+    "Unreachable": 2
+   },
+   "glue": {
+    "Hybrid": 28,
+    "Mixed": 0,
+    "Hybrid when requested": 0,
+    "No hybrid": 50,
+    "Classical only": 0,
+    "Unreachable": 2
+   },
+   "iam": {
+    "Hybrid": 3,
+    "Mixed": 0,
+    "Hybrid when requested": 0,
+    "No hybrid": 0,
+    "Classical only": 0,
+    "Unreachable": 0
+   },
+   "kinesis": {
+    "Hybrid": 72,
+    "Mixed": 0,
+    "Hybrid when requested": 0,
+    "No hybrid": 2,
+    "Classical only": 0,
+    "Unreachable": 2
+   },
+   "kms": {
+    "Hybrid": 132,
+    "Mixed": 0,
+    "Hybrid when requested": 0,
+    "No hybrid": 0,
+    "Classical only": 0,
+    "Unreachable": 4
+   },
+   "lambda": {
+    "Hybrid": 15,
+    "Mixed": 0,
+    "Hybrid when requested": 0,
+    "No hybrid": 57,
+    "Classical only": 0,
+    "Unreachable": 2
+   },
+   "logs": {
+    "Hybrid": 78,
+    "Mixed": 0,
+    "Hybrid when requested": 0,
+    "No hybrid": 0,
+    "Classical only": 0,
+    "Unreachable": 2
+   },
+   "monitoring": {
+    "Hybrid": 74,
+    "Mixed": 0,
+    "Hybrid when requested": 0,
+    "No hybrid": 0,
+    "Classical only": 0,
+    "Unreachable": 2
+   },
+   "organizations": {
+    "Hybrid": 2,
+    "Mixed": 0,
+    "Hybrid when requested": 0,
+    "No hybrid": 0,
+    "Classical only": 0,
+    "Unreachable": 0
+   },
+   "rds": {
+    "Hybrid": 70,
+    "Mixed": 0,
+    "Hybrid when requested": 0,
+    "No hybrid": 8,
+    "Classical only": 0,
+    "Unreachable": 2
+   },
+   "s3": {
+    "Hybrid": 66,
+    "Mixed": 0,
+    "Hybrid when requested": 0,
+    "No hybrid": 0,
+    "Classical only": 0,
+    "Unreachable": 2
+   },
+   "secretsmanager": {
+    "Hybrid": 39,
+    "Mixed": 0,
+    "Hybrid when requested": 0,
+    "No hybrid": 0,
+    "Classical only": 0,
+    "Unreachable": 2
+   },
+   "sns": {
+    "Hybrid": 78,
+    "Mixed": 0,
+    "Hybrid when requested": 0,
+    "No hybrid": 0,
+    "Classical only": 0,
+    "Unreachable": 2
+   },
+   "sqs": {
+    "Hybrid": 76,
+    "Mixed": 0,
+    "Hybrid when requested": 0,
+    "No hybrid": 2,
+    "Classical only": 0,
+    "Unreachable": 2
+   },
+   "ssm": {
+    "Hybrid": 78,
+    "Mixed": 0,
+    "Hybrid when requested": 0,
+    "No hybrid": 0,
+    "Classical only": 0,
+    "Unreachable": 2
+   },
+   "states": {
+    "Hybrid": 78,
+    "Mixed": 0,
+    "Hybrid when requested": 0,
+    "No hybrid": 0,
+    "Classical only": 0,
+    "Unreachable": 2
+   },
+   "sts": {
+    "Hybrid": 76,
+    "Mixed": 0,
+    "Hybrid when requested": 0,
+    "No hybrid": 2,
+    "Classical only": 0,
+    "Unreachable": 2
+   }
+  },
+  "confirmed_changes": {},
+  "pending_after_run": 32
+ },
+ {
+  "schema_version": 1,
+  "run_id": "2026-12-11T08:52:59+00:00",
+  "raw_file": "2026-12-11T085259Z.jsonl.gz",
+  "vantage": "FR",
+  "openssl_version": "OpenSSL 3.5.10 1 Dec 2026 (Library: OpenSSL 3.5.10 1 Dec 2026)",
+  "botocore_version": "1.44.19",
+  "tests": [
+   "A",
+   "B",
+   "C",
+   "E"
+  ],
+  "hosts": 2201,
+  "handshakes": 17608,
+  "endpoint_list_size": 2201,
+  "partial": false,
+  "counts": {
+   "Hybrid": 1915,
+   "Mixed": 4,
+   "Hybrid when requested": 0,
+   "No hybrid": 224,
+   "Classical only": 0,
+   "Unreachable": 58
+  },
+  "hybrid_pct_of_reachable": 89.4,
+  "hybrid_only_answered": 2143,
+  "by_service": {
+   "acm": {
+    "Hybrid": 78,
+    "Mixed": 0,
+    "Hybrid when requested": 0,
+    "No hybrid": 0,
+    "Classical only": 0,
+    "Unreachable": 2
+   },
+   "acm-pca": {
+    "Hybrid": 76,
+    "Mixed": 0,
+    "Hybrid when requested": 0,
+    "No hybrid": 2,
+    "Classical only": 0,
+    "Unreachable": 2
+   },
+   "api.ecr": {
+    "Hybrid": 72,
+    "Mixed": 0,
+    "Hybrid when requested": 0,
+    "No hybrid": 0,
+    "Classical only": 0,
+    "Unreachable": 2
+   },
+   "apigateway": {
+    "Hybrid": 76,
+    "Mixed": 0,
+    "Hybrid when requested": 0,
+    "No hybrid": 2,
+    "Classical only": 0,
+    "Unreachable": 2
+   },
+   "athena": {
+    "Hybrid": 0,
+    "Mixed": 0,
+    "Hybrid when requested": 0,
+    "No hybrid": 78,
+    "Classical only": 0,
+    "Unreachable": 2
+   },
+   "bedrock-runtime": {
+    "Hybrid": 37,
+    "Mixed": 0,
+    "Hybrid when requested": 0,
+    "No hybrid": 1,
+    "Classical only": 0,
+    "Unreachable": 1
+   },
+   "cloudformation": {
+    "Hybrid": 74,
+    "Mixed": 0,
+    "Hybrid when requested": 0,
+    "No hybrid": 0,
+    "Classical only": 0,
+    "Unreachable": 2
+   },
+   "cloudtrail": {
+    "Hybrid": 72,
+    "Mixed": 0,
+    "Hybrid when requested": 0,
+    "No hybrid": 2,
+    "Classical only": 0,
+    "Unreachable": 2
+   },
+   "cognito-idp": {
+    "Hybrid": 36,
+    "Mixed": 0,
+    "Hybrid when requested": 0,
+    "No hybrid": 1,
+    "Classical only": 0,
+    "Unreachable": 1
+   },
+   "config": {
+    "Hybrid": 72,
+    "Mixed": 2,
+    "Hybrid when requested": 0,
+    "No hybrid": 0,
+    "Classical only": 0,
+    "Unreachable": 2
+   },
+   "dynamodb": {
+    "Hybrid": 77,
+    "Mixed": 0,
+    "Hybrid when requested": 0,
+    "No hybrid": 0,
+    "Classical only": 0,
+    "Unreachable": 2
+   },
+   "ec2": {
+    "Hybrid": 73,
+    "Mixed": 0,
+    "Hybrid when requested": 0,
+    "No hybrid": 0,
+    "Classical only": 0,
+    "Unreachable": 2
+   },
+   "ecs": {
+    "Hybrid": 74,
+    "Mixed": 0,
+    "Hybrid when requested": 0,
+    "No hybrid": 0,
+    "Classical only": 0,
+    "Unreachable": 2
+   },
+   "eks": {
+    "Hybrid": 39,
+    "Mixed": 0,
+    "Hybrid when requested": 0,
+    "No hybrid": 35,
+    "Classical only": 0,
+    "Unreachable": 2
+   },
+   "events": {
+    "Hybrid": 78,
+    "Mixed": 0,
+    "Hybrid when requested": 0,
+    "No hybrid": 0,
+    "Classical only": 0,
+    "Unreachable": 2
+   },
+   "glue": {
+    "Hybrid": 46,
+    "Mixed": 0,
+    "Hybrid when requested": 0,
+    "No hybrid": 32,
+    "Classical only": 0,
+    "Unreachable": 2
+   },
+   "iam": {
+    "Hybrid": 3,
+    "Mixed": 0,
+    "Hybrid when requested": 0,
+    "No hybrid": 0,
+    "Classical only": 0,
+    "Unreachable": 0
+   },
+   "kinesis": {
+    "Hybrid": 72,
+    "Mixed": 0,
+    "Hybrid when requested": 0,
+    "No hybrid": 2,
+    "Classical only": 0,
+    "Unreachable": 2
+   },
+   "kms": {
+    "Hybrid": 132,
+    "Mixed": 0,
+    "Hybrid when requested": 0,
+    "No hybrid": 0,
+    "Classical only": 0,
+    "Unreachable": 4
+   },
+   "lambda": {
+    "Hybrid": 15,
+    "Mixed": 0,
+    "Hybrid when requested": 0,
+    "No hybrid": 57,
+    "Classical only": 0,
+    "Unreachable": 2
+   },
+   "logs": {
+    "Hybrid": 78,
+    "Mixed": 0,
+    "Hybrid when requested": 0,
+    "No hybrid": 0,
+    "Classical only": 0,
+    "Unreachable": 2
+   },
+   "monitoring": {
+    "Hybrid": 73,
+    "Mixed": 1,
+    "Hybrid when requested": 0,
+    "No hybrid": 0,
+    "Classical only": 0,
+    "Unreachable": 2
+   },
+   "organizations": {
+    "Hybrid": 2,
+    "Mixed": 0,
+    "Hybrid when requested": 0,
+    "No hybrid": 0,
+    "Classical only": 0,
+    "Unreachable": 0
+   },
+   "rds": {
+    "Hybrid": 70,
+    "Mixed": 0,
+    "Hybrid when requested": 0,
+    "No hybrid": 8,
+    "Classical only": 0,
+    "Unreachable": 2
+   },
+   "s3": {
+    "Hybrid": 66,
+    "Mixed": 0,
+    "Hybrid when requested": 0,
+    "No hybrid": 0,
+    "Classical only": 0,
+    "Unreachable": 2
+   },
+   "secretsmanager": {
+    "Hybrid": 39,
+    "Mixed": 0,
+    "Hybrid when requested": 0,
+    "No hybrid": 0,
+    "Classical only": 0,
+    "Unreachable": 2
+   },
+   "sns": {
+    "Hybrid": 78,
+    "Mixed": 0,
+    "Hybrid when requested": 0,
+    "No hybrid": 0,
+    "Classical only": 0,
+    "Unreachable": 2
+   },
+   "sqs": {
+    "Hybrid": 76,
+    "Mixed": 0,
+    "Hybrid when requested": 0,
+    "No hybrid": 2,
+    "Classical only": 0,
+    "Unreachable": 2
+   },
+   "ssm": {
+    "Hybrid": 78,
+    "Mixed": 0,
+    "Hybrid when requested": 0,
+    "No hybrid": 0,
+    "Classical only": 0,
+    "Unreachable": 2
+   },
+   "states": {
+    "Hybrid": 77,
+    "Mixed": 1,
+    "Hybrid when requested": 0,
+    "No hybrid": 0,
+    "Classical only": 0,
+    "Unreachable": 2
+   },
+   "sts": {
+    "Hybrid": 76,
+    "Mixed": 0,
+    "Hybrid when requested": 0,
+    "No hybrid": 2,
+    "Classical only": 0,
+    "Unreachable": 2
+   }
+  },
+  "confirmed_changes": {
+   "upgrade": 32
+  },
+  "pending_after_run": 22
+ }
+]
