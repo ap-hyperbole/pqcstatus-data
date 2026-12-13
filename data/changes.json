@@ -1,6 +1,1401 @@
 [
  {
   "kind": "upgrade",
+  "host": "lambda.eu-central-1.api.aws",
+  "service": "lambda",
+  "region": "eu-central-1",
+  "variants": [
+   "dualstack"
+  ],
+  "effective_run": "2026-12-12T04:03:21+00:00",
+  "confirmed_run": "2026-12-13T04:08:06+00:00",
+  "fields": [
+   "status",
+   "group"
+  ],
+  "from": {
+   "cert": "RSA 2048",
+   "fallback": "X25519",
+   "group": "X25519",
+   "p384": true,
+   "status": "No hybrid",
+   "tls_version": "TLSv1.3"
+  },
+  "to": {
+   "status": "Hybrid",
+   "group": "X25519MLKEM768",
+   "fallback": "X25519",
+   "p384": true,
+   "tls_version": "TLSv1.3",
+   "cert": "RSA 2048"
+  }
+ },
+ {
+  "kind": "upgrade",
+  "host": "lambda.eu-central-1.amazonaws.com",
+  "service": "lambda",
+  "region": "eu-central-1",
+  "variants": [
+   "standard"
+  ],
+  "effective_run": "2026-12-12T04:03:21+00:00",
+  "confirmed_run": "2026-12-13T04:08:06+00:00",
+  "fields": [
+   "status",
+   "group"
+  ],
+  "from": {
+   "cert": "RSA 2048",
+   "fallback": "X25519",
+   "group": "X25519",
+   "p384": true,
+   "status": "No hybrid",
+   "tls_version": "TLSv1.3"
+  },
+  "to": {
+   "status": "Hybrid",
+   "group": "X25519MLKEM768",
+   "fallback": "X25519",
+   "p384": true,
+   "tls_version": "TLSv1.3",
+   "cert": "RSA 2048"
+  }
+ },
+ {
+  "kind": "upgrade",
+  "host": "lambda.ca-central-1.api.aws",
+  "service": "lambda",
+  "region": "ca-central-1",
+  "variants": [
+   "dualstack"
+  ],
+  "effective_run": "2026-12-12T04:03:21+00:00",
+  "confirmed_run": "2026-12-13T04:08:06+00:00",
+  "fields": [
+   "status",
+   "group"
+  ],
+  "from": {
+   "cert": "RSA 2048",
+   "fallback": "X25519",
+   "group": "X25519",
+   "p384": true,
+   "status": "No hybrid",
+   "tls_version": "TLSv1.3"
+  },
+  "to": {
+   "status": "Hybrid",
+   "group": "X25519MLKEM768",
+   "fallback": "X25519",
+   "p384": true,
+   "tls_version": "TLSv1.3",
+   "cert": "RSA 2048"
+  }
+ },
+ {
+  "kind": "upgrade",
+  "host": "lambda-fips.ca-central-1.amazonaws.com",
+  "service": "lambda",
+  "region": "ca-central-1",
+  "variants": [
+   "fips"
+  ],
+  "effective_run": "2026-12-12T04:03:21+00:00",
+  "confirmed_run": "2026-12-13T04:08:06+00:00",
+  "fields": [
+   "status",
+   "group"
+  ],
+  "from": {
+   "cert": "RSA 2048",
+   "fallback": "P-256",
+   "group": "P-256",
+   "p384": true,
+   "status": "No hybrid",
+   "tls_version": "TLSv1.3"
+  },
+  "to": {
+   "status": "Hybrid",
+   "group": "X25519MLKEM768",
+   "fallback": "P-256",
+   "p384": true,
+   "tls_version": "TLSv1.3",
+   "cert": "RSA 2048"
+  }
+ },
+ {
+  "kind": "upgrade",
+  "host": "lambda.ca-central-1.amazonaws.com",
+  "service": "lambda",
+  "region": "ca-central-1",
+  "variants": [
+   "standard"
+  ],
+  "effective_run": "2026-12-12T04:03:21+00:00",
+  "confirmed_run": "2026-12-13T04:08:06+00:00",
+  "fields": [
+   "status",
+   "group"
+  ],
+  "from": {
+   "cert": "RSA 2048",
+   "fallback": "X25519",
+   "group": "X25519",
+   "p384": true,
+   "status": "No hybrid",
+   "tls_version": "TLSv1.3"
+  },
+  "to": {
+   "status": "Hybrid",
+   "group": "X25519MLKEM768",
+   "fallback": "X25519",
+   "p384": true,
+   "tls_version": "TLSv1.3",
+   "cert": "RSA 2048"
+  }
+ },
+ {
+  "kind": "upgrade",
+  "host": "lambda.ap-southeast-5.api.aws",
+  "service": "lambda",
+  "region": "ap-southeast-5",
+  "variants": [
+   "dualstack"
+  ],
+  "effective_run": "2026-12-12T04:03:21+00:00",
+  "confirmed_run": "2026-12-13T04:08:06+00:00",
+  "fields": [
+   "status",
+   "group"
+  ],
+  "from": {
+   "cert": "RSA 2048",
+   "fallback": "X25519",
+   "group": "X25519",
+   "p384": true,
+   "status": "No hybrid",
+   "tls_version": "TLSv1.3"
+  },
+  "to": {
+   "status": "Hybrid",
+   "group": "X25519MLKEM768",
+   "fallback": "X25519",
+   "p384": true,
+   "tls_version": "TLSv1.3",
+   "cert": "RSA 2048"
+  }
+ },
+ {
+  "kind": "upgrade",
+  "host": "lambda.ap-southeast-5.amazonaws.com",
+  "service": "lambda",
+  "region": "ap-southeast-5",
+  "variants": [
+   "standard"
+  ],
+  "effective_run": "2026-12-12T04:03:21+00:00",
+  "confirmed_run": "2026-12-13T04:08:06+00:00",
+  "fields": [
+   "status",
+   "group"
+  ],
+  "from": {
+   "cert": "RSA 2048",
+   "fallback": "X25519",
+   "group": "X25519",
+   "p384": true,
+   "status": "No hybrid",
+   "tls_version": "TLSv1.3"
+  },
+  "to": {
+   "status": "Hybrid",
+   "group": "X25519MLKEM768",
+   "fallback": "X25519",
+   "p384": true,
+   "tls_version": "TLSv1.3",
+   "cert": "RSA 2048"
+  }
+ },
+ {
+  "kind": "upgrade",
+  "host": "lambda.ap-southeast-4.api.aws",
+  "service": "lambda",
+  "region": "ap-southeast-4",
+  "variants": [
+   "dualstack"
+  ],
+  "effective_run": "2026-12-12T04:03:21+00:00",
+  "confirmed_run": "2026-12-13T04:08:06+00:00",
+  "fields": [
+   "status",
+   "group"
+  ],
+  "from": {
+   "cert": "RSA 2048",
+   "fallback": "X25519",
+   "group": "X25519",
+   "p384": true,
+   "status": "No hybrid",
+   "tls_version": "TLSv1.3"
+  },
+  "to": {
+   "status": "Hybrid",
+   "group": "X25519MLKEM768",
+   "fallback": "X25519",
+   "p384": true,
+   "tls_version": "TLSv1.3",
+   "cert": "RSA 2048"
+  }
+ },
+ {
+  "kind": "upgrade",
+  "host": "lambda.ap-southeast-4.amazonaws.com",
+  "service": "lambda",
+  "region": "ap-southeast-4",
+  "variants": [
+   "standard"
+  ],
+  "effective_run": "2026-12-12T04:03:21+00:00",
+  "confirmed_run": "2026-12-13T04:08:06+00:00",
+  "fields": [
+   "status",
+   "group"
+  ],
+  "from": {
+   "cert": "RSA 2048",
+   "fallback": "X25519",
+   "group": "X25519",
+   "p384": true,
+   "status": "No hybrid",
+   "tls_version": "TLSv1.3"
+  },
+  "to": {
+   "status": "Hybrid",
+   "group": "X25519MLKEM768",
+   "fallback": "X25519",
+   "p384": true,
+   "tls_version": "TLSv1.3",
+   "cert": "RSA 2048"
+  }
+ },
+ {
+  "kind": "upgrade",
+  "host": "lambda.ap-southeast-3.api.aws",
+  "service": "lambda",
+  "region": "ap-southeast-3",
+  "variants": [
+   "dualstack"
+  ],
+  "effective_run": "2026-12-12T04:03:21+00:00",
+  "confirmed_run": "2026-12-13T04:08:06+00:00",
+  "fields": [
+   "status",
+   "group"
+  ],
+  "from": {
+   "cert": "RSA 2048",
+   "fallback": "X25519",
+   "group": "X25519",
+   "p384": true,
+   "status": "No hybrid",
+   "tls_version": "TLSv1.3"
+  },
+  "to": {
+   "status": "Hybrid",
+   "group": "X25519MLKEM768",
+   "fallback": "X25519",
+   "p384": true,
+   "tls_version": "TLSv1.3",
+   "cert": "RSA 2048"
+  }
+ },
+ {
+  "kind": "upgrade",
+  "host": "lambda.ap-southeast-3.amazonaws.com",
+  "service": "lambda",
+  "region": "ap-southeast-3",
+  "variants": [
+   "standard"
+  ],
+  "effective_run": "2026-12-12T04:03:21+00:00",
+  "confirmed_run": "2026-12-13T04:08:06+00:00",
+  "fields": [
+   "status",
+   "group"
+  ],
+  "from": {
+   "cert": "RSA 2048",
+   "fallback": "X25519",
+   "group": "X25519",
+   "p384": true,
+   "status": "No hybrid",
+   "tls_version": "TLSv1.3"
+  },
+  "to": {
+   "status": "Hybrid",
+   "group": "X25519MLKEM768",
+   "fallback": "X25519",
+   "p384": true,
+   "tls_version": "TLSv1.3",
+   "cert": "RSA 2048"
+  }
+ },
+ {
+  "kind": "upgrade",
+  "host": "lambda.ap-southeast-1.api.aws",
+  "service": "lambda",
+  "region": "ap-southeast-1",
+  "variants": [
+   "dualstack"
+  ],
+  "effective_run": "2026-12-12T04:03:21+00:00",
+  "confirmed_run": "2026-12-13T04:08:06+00:00",
+  "fields": [
+   "status",
+   "group"
+  ],
+  "from": {
+   "cert": "RSA 2048",
+   "fallback": "X25519",
+   "group": "X25519",
+   "p384": true,
+   "status": "No hybrid",
+   "tls_version": "TLSv1.3"
+  },
+  "to": {
+   "status": "Hybrid",
+   "group": "X25519MLKEM768",
+   "fallback": "X25519",
+   "p384": true,
+   "tls_version": "TLSv1.3",
+   "cert": "RSA 2048"
+  }
+ },
+ {
+  "kind": "upgrade",
+  "host": "lambda.ap-southeast-1.amazonaws.com",
+  "service": "lambda",
+  "region": "ap-southeast-1",
+  "variants": [
+   "standard"
+  ],
+  "effective_run": "2026-12-12T04:03:21+00:00",
+  "confirmed_run": "2026-12-13T04:08:06+00:00",
+  "fields": [
+   "status",
+   "group"
+  ],
+  "from": {
+   "cert": "RSA 2048",
+   "fallback": "X25519",
+   "group": "X25519",
+   "p384": true,
+   "status": "No hybrid",
+   "tls_version": "TLSv1.3"
+  },
+  "to": {
+   "status": "Hybrid",
+   "group": "X25519MLKEM768",
+   "fallback": "X25519",
+   "p384": true,
+   "tls_version": "TLSv1.3",
+   "cert": "RSA 2048"
+  }
+ },
+ {
+  "kind": "upgrade",
+  "host": "lambda.ap-south-2.api.aws",
+  "service": "lambda",
+  "region": "ap-south-2",
+  "variants": [
+   "dualstack"
+  ],
+  "effective_run": "2026-12-12T04:03:21+00:00",
+  "confirmed_run": "2026-12-13T04:08:06+00:00",
+  "fields": [
+   "status",
+   "group"
+  ],
+  "from": {
+   "cert": "RSA 2048",
+   "fallback": "X25519",
+   "group": "X25519",
+   "p384": true,
+   "status": "No hybrid",
+   "tls_version": "TLSv1.3"
+  },
+  "to": {
+   "status": "Hybrid",
+   "group": "X25519MLKEM768",
+   "fallback": "X25519",
+   "p384": true,
+   "tls_version": "TLSv1.3",
+   "cert": "RSA 2048"
+  }
+ },
+ {
+  "kind": "upgrade",
+  "host": "lambda.ap-south-2.amazonaws.com",
+  "service": "lambda",
+  "region": "ap-south-2",
+  "variants": [
+   "standard"
+  ],
+  "effective_run": "2026-12-12T04:03:21+00:00",
+  "confirmed_run": "2026-12-13T04:08:06+00:00",
+  "fields": [
+   "status",
+   "group"
+  ],
+  "from": {
+   "cert": "RSA 2048",
+   "fallback": "X25519",
+   "group": "X25519",
+   "p384": true,
+   "status": "No hybrid",
+   "tls_version": "TLSv1.3"
+  },
+  "to": {
+   "status": "Hybrid",
+   "group": "X25519MLKEM768",
+   "fallback": "X25519",
+   "p384": true,
+   "tls_version": "TLSv1.3",
+   "cert": "RSA 2048"
+  }
+ },
+ {
+  "kind": "upgrade",
+  "host": "glue.mx-central-1.api.aws",
+  "service": "glue",
+  "region": "mx-central-1",
+  "variants": [
+   "dualstack"
+  ],
+  "effective_run": "2026-12-12T04:03:21+00:00",
+  "confirmed_run": "2026-12-13T04:08:06+00:00",
+  "fields": [
+   "status",
+   "group"
+  ],
+  "from": {
+   "cert": "RSA 2048",
+   "fallback": "X25519",
+   "group": "X25519",
+   "p384": true,
+   "status": "No hybrid",
+   "tls_version": "TLSv1.3"
+  },
+  "to": {
+   "status": "Hybrid",
+   "group": "X25519MLKEM768",
+   "fallback": "X25519",
+   "p384": true,
+   "tls_version": "TLSv1.3",
+   "cert": "RSA 2048"
+  }
+ },
+ {
+  "kind": "upgrade",
+  "host": "glue.mx-central-1.amazonaws.com",
+  "service": "glue",
+  "region": "mx-central-1",
+  "variants": [
+   "standard"
+  ],
+  "effective_run": "2026-12-12T04:03:21+00:00",
+  "confirmed_run": "2026-12-13T04:08:06+00:00",
+  "fields": [
+   "status",
+   "group"
+  ],
+  "from": {
+   "cert": "RSA 2048",
+   "fallback": "X25519",
+   "group": "X25519",
+   "p384": true,
+   "status": "No hybrid",
+   "tls_version": "TLSv1.3"
+  },
+  "to": {
+   "status": "Hybrid",
+   "group": "X25519MLKEM768",
+   "fallback": "X25519",
+   "p384": true,
+   "tls_version": "TLSv1.3",
+   "cert": "RSA 2048"
+  }
+ },
+ {
+  "kind": "upgrade",
+  "host": "glue.il-central-1.api.aws",
+  "service": "glue",
+  "region": "il-central-1",
+  "variants": [
+   "dualstack"
+  ],
+  "effective_run": "2026-12-12T04:03:21+00:00",
+  "confirmed_run": "2026-12-13T04:08:06+00:00",
+  "fields": [
+   "status",
+   "group"
+  ],
+  "from": {
+   "cert": "RSA 2048",
+   "fallback": "X25519",
+   "group": "X25519",
+   "p384": true,
+   "status": "No hybrid",
+   "tls_version": "TLSv1.3"
+  },
+  "to": {
+   "status": "Hybrid",
+   "group": "X25519MLKEM768",
+   "fallback": "X25519",
+   "p384": true,
+   "tls_version": "TLSv1.3",
+   "cert": "RSA 2048"
+  }
+ },
+ {
+  "kind": "upgrade",
+  "host": "glue.il-central-1.amazonaws.com",
+  "service": "glue",
+  "region": "il-central-1",
+  "variants": [
+   "standard"
+  ],
+  "effective_run": "2026-12-12T04:03:21+00:00",
+  "confirmed_run": "2026-12-13T04:08:06+00:00",
+  "fields": [
+   "status",
+   "group"
+  ],
+  "from": {
+   "cert": "RSA 2048",
+   "fallback": "X25519",
+   "group": "X25519",
+   "p384": true,
+   "status": "No hybrid",
+   "tls_version": "TLSv1.3"
+  },
+  "to": {
+   "status": "Hybrid",
+   "group": "X25519MLKEM768",
+   "fallback": "X25519",
+   "p384": true,
+   "tls_version": "TLSv1.3",
+   "cert": "RSA 2048"
+  }
+ },
+ {
+  "kind": "upgrade",
+  "host": "glue.eu-west-2.api.aws",
+  "service": "glue",
+  "region": "eu-west-2",
+  "variants": [
+   "dualstack"
+  ],
+  "effective_run": "2026-12-12T04:03:21+00:00",
+  "confirmed_run": "2026-12-13T04:08:06+00:00",
+  "fields": [
+   "status",
+   "group"
+  ],
+  "from": {
+   "cert": "RSA 2048",
+   "fallback": "X25519",
+   "group": "X25519",
+   "p384": true,
+   "status": "No hybrid",
+   "tls_version": "TLSv1.3"
+  },
+  "to": {
+   "status": "Hybrid",
+   "group": "X25519MLKEM768",
+   "fallback": "X25519",
+   "p384": true,
+   "tls_version": "TLSv1.3",
+   "cert": "RSA 2048"
+  }
+ },
+ {
+  "kind": "upgrade",
+  "host": "glue.eu-west-2.amazonaws.com",
+  "service": "glue",
+  "region": "eu-west-2",
+  "variants": [
+   "standard"
+  ],
+  "effective_run": "2026-12-12T04:03:21+00:00",
+  "confirmed_run": "2026-12-13T04:08:06+00:00",
+  "fields": [
+   "status",
+   "group"
+  ],
+  "from": {
+   "cert": "RSA 2048",
+   "fallback": "X25519",
+   "group": "X25519",
+   "p384": true,
+   "status": "No hybrid",
+   "tls_version": "TLSv1.3"
+  },
+  "to": {
+   "status": "Hybrid",
+   "group": "X25519MLKEM768",
+   "fallback": "X25519",
+   "p384": true,
+   "tls_version": "TLSv1.3",
+   "cert": "RSA 2048"
+  }
+ },
+ {
+  "kind": "upgrade",
+  "host": "glue.eu-south-2.api.aws",
+  "service": "glue",
+  "region": "eu-south-2",
+  "variants": [
+   "dualstack"
+  ],
+  "effective_run": "2026-12-12T04:03:21+00:00",
+  "confirmed_run": "2026-12-13T04:08:06+00:00",
+  "fields": [
+   "status",
+   "group"
+  ],
+  "from": {
+   "cert": "RSA 2048",
+   "fallback": "X25519",
+   "group": "X25519",
+   "p384": true,
+   "status": "No hybrid",
+   "tls_version": "TLSv1.3"
+  },
+  "to": {
+   "status": "Hybrid",
+   "group": "X25519MLKEM768",
+   "fallback": "X25519",
+   "p384": true,
+   "tls_version": "TLSv1.3",
+   "cert": "RSA 2048"
+  }
+ },
+ {
+  "kind": "upgrade",
+  "host": "glue.eu-south-2.amazonaws.com",
+  "service": "glue",
+  "region": "eu-south-2",
+  "variants": [
+   "standard"
+  ],
+  "effective_run": "2026-12-12T04:03:21+00:00",
+  "confirmed_run": "2026-12-13T04:08:06+00:00",
+  "fields": [
+   "status",
+   "group"
+  ],
+  "from": {
+   "cert": "RSA 2048",
+   "fallback": "X25519",
+   "group": "X25519",
+   "p384": true,
+   "status": "No hybrid",
+   "tls_version": "TLSv1.3"
+  },
+  "to": {
+   "status": "Hybrid",
+   "group": "X25519MLKEM768",
+   "fallback": "X25519",
+   "p384": true,
+   "tls_version": "TLSv1.3",
+   "cert": "RSA 2048"
+  }
+ },
+ {
+  "kind": "upgrade",
+  "host": "glue.eu-south-1.api.aws",
+  "service": "glue",
+  "region": "eu-south-1",
+  "variants": [
+   "dualstack"
+  ],
+  "effective_run": "2026-12-12T04:03:21+00:00",
+  "confirmed_run": "2026-12-13T04:08:06+00:00",
+  "fields": [
+   "status",
+   "group"
+  ],
+  "from": {
+   "cert": "RSA 2048",
+   "fallback": "X25519",
+   "group": "X25519",
+   "p384": true,
+   "status": "No hybrid",
+   "tls_version": "TLSv1.3"
+  },
+  "to": {
+   "status": "Hybrid",
+   "group": "X25519MLKEM768",
+   "fallback": "X25519",
+   "p384": true,
+   "tls_version": "TLSv1.3",
+   "cert": "RSA 2048"
+  }
+ },
+ {
+  "kind": "upgrade",
+  "host": "glue.eu-south-1.amazonaws.com",
+  "service": "glue",
+  "region": "eu-south-1",
+  "variants": [
+   "standard"
+  ],
+  "effective_run": "2026-12-12T04:03:21+00:00",
+  "confirmed_run": "2026-12-13T04:08:06+00:00",
+  "fields": [
+   "status",
+   "group"
+  ],
+  "from": {
+   "cert": "RSA 2048",
+   "fallback": "X25519",
+   "group": "X25519",
+   "p384": true,
+   "status": "No hybrid",
+   "tls_version": "TLSv1.3"
+  },
+  "to": {
+   "status": "Hybrid",
+   "group": "X25519MLKEM768",
+   "fallback": "X25519",
+   "p384": true,
+   "tls_version": "TLSv1.3",
+   "cert": "RSA 2048"
+  }
+ },
+ {
+  "kind": "upgrade",
+  "host": "glue.eu-central-2.api.aws",
+  "service": "glue",
+  "region": "eu-central-2",
+  "variants": [
+   "dualstack"
+  ],
+  "effective_run": "2026-12-12T04:03:21+00:00",
+  "confirmed_run": "2026-12-13T04:08:06+00:00",
+  "fields": [
+   "status",
+   "group"
+  ],
+  "from": {
+   "cert": "RSA 2048",
+   "fallback": "X25519",
+   "group": "X25519",
+   "p384": true,
+   "status": "No hybrid",
+   "tls_version": "TLSv1.3"
+  },
+  "to": {
+   "status": "Hybrid",
+   "group": "X25519MLKEM768",
+   "fallback": "X25519",
+   "p384": true,
+   "tls_version": "TLSv1.3",
+   "cert": "RSA 2048"
+  }
+ },
+ {
+  "kind": "upgrade",
+  "host": "glue.eu-central-2.amazonaws.com",
+  "service": "glue",
+  "region": "eu-central-2",
+  "variants": [
+   "standard"
+  ],
+  "effective_run": "2026-12-12T04:03:21+00:00",
+  "confirmed_run": "2026-12-13T04:08:06+00:00",
+  "fields": [
+   "status",
+   "group"
+  ],
+  "from": {
+   "cert": "RSA 2048",
+   "fallback": "X25519",
+   "group": "X25519",
+   "p384": true,
+   "status": "No hybrid",
+   "tls_version": "TLSv1.3"
+  },
+  "to": {
+   "status": "Hybrid",
+   "group": "X25519MLKEM768",
+   "fallback": "X25519",
+   "p384": true,
+   "tls_version": "TLSv1.3",
+   "cert": "RSA 2048"
+  }
+ },
+ {
+  "kind": "upgrade",
+  "host": "glue-fips.ca-west-1.api.aws",
+  "service": "glue",
+  "region": "ca-west-1",
+  "variants": [
+   "fips-dualstack"
+  ],
+  "effective_run": "2026-12-12T04:03:21+00:00",
+  "confirmed_run": "2026-12-13T04:08:06+00:00",
+  "fields": [
+   "status",
+   "group"
+  ],
+  "from": {
+   "cert": "RSA 2048",
+   "fallback": "P-256",
+   "group": "P-256",
+   "p384": true,
+   "status": "No hybrid",
+   "tls_version": "TLSv1.3"
+  },
+  "to": {
+   "status": "Hybrid",
+   "group": "X25519MLKEM768",
+   "fallback": "P-256",
+   "p384": true,
+   "tls_version": "TLSv1.3",
+   "cert": "RSA 2048"
+  }
+ },
+ {
+  "kind": "upgrade",
+  "host": "glue.ca-west-1.api.aws",
+  "service": "glue",
+  "region": "ca-west-1",
+  "variants": [
+   "dualstack"
+  ],
+  "effective_run": "2026-12-12T04:03:21+00:00",
+  "confirmed_run": "2026-12-13T04:08:06+00:00",
+  "fields": [
+   "status",
+   "group"
+  ],
+  "from": {
+   "cert": "RSA 2048",
+   "fallback": "X25519",
+   "group": "X25519",
+   "p384": true,
+   "status": "No hybrid",
+   "tls_version": "TLSv1.3"
+  },
+  "to": {
+   "status": "Hybrid",
+   "group": "X25519MLKEM768",
+   "fallback": "X25519",
+   "p384": true,
+   "tls_version": "TLSv1.3",
+   "cert": "RSA 2048"
+  }
+ },
+ {
+  "kind": "upgrade",
+  "host": "glue-fips.ca-west-1.amazonaws.com",
+  "service": "glue",
+  "region": "ca-west-1",
+  "variants": [
+   "fips"
+  ],
+  "effective_run": "2026-12-12T04:03:21+00:00",
+  "confirmed_run": "2026-12-13T04:08:06+00:00",
+  "fields": [
+   "status",
+   "group"
+  ],
+  "from": {
+   "cert": "RSA 2048",
+   "fallback": "P-256",
+   "group": "P-256",
+   "p384": true,
+   "status": "No hybrid",
+   "tls_version": "TLSv1.3"
+  },
+  "to": {
+   "status": "Hybrid",
+   "group": "X25519MLKEM768",
+   "fallback": "P-256",
+   "p384": true,
+   "tls_version": "TLSv1.3",
+   "cert": "RSA 2048"
+  }
+ },
+ {
+  "kind": "upgrade",
+  "host": "glue.ca-west-1.amazonaws.com",
+  "service": "glue",
+  "region": "ca-west-1",
+  "variants": [
+   "standard"
+  ],
+  "effective_run": "2026-12-12T04:03:21+00:00",
+  "confirmed_run": "2026-12-13T04:08:06+00:00",
+  "fields": [
+   "status",
+   "group"
+  ],
+  "from": {
+   "cert": "RSA 2048",
+   "fallback": "X25519",
+   "group": "X25519",
+   "p384": true,
+   "status": "No hybrid",
+   "tls_version": "TLSv1.3"
+  },
+  "to": {
+   "status": "Hybrid",
+   "group": "X25519MLKEM768",
+   "fallback": "X25519",
+   "p384": true,
+   "tls_version": "TLSv1.3",
+   "cert": "RSA 2048"
+  }
+ },
+ {
+  "kind": "upgrade",
+  "host": "glue-fips.ca-central-1.api.aws",
+  "service": "glue",
+  "region": "ca-central-1",
+  "variants": [
+   "fips-dualstack"
+  ],
+  "effective_run": "2026-12-12T04:03:21+00:00",
+  "confirmed_run": "2026-12-13T04:08:06+00:00",
+  "fields": [
+   "status",
+   "group"
+  ],
+  "from": {
+   "cert": "RSA 2048",
+   "fallback": "P-256",
+   "group": "P-256",
+   "p384": true,
+   "status": "No hybrid",
+   "tls_version": "TLSv1.3"
+  },
+  "to": {
+   "status": "Hybrid",
+   "group": "X25519MLKEM768",
+   "fallback": "P-256",
+   "p384": true,
+   "tls_version": "TLSv1.3",
+   "cert": "RSA 2048"
+  }
+ },
+ {
+  "kind": "upgrade",
+  "host": "glue.ca-central-1.api.aws",
+  "service": "glue",
+  "region": "ca-central-1",
+  "variants": [
+   "dualstack"
+  ],
+  "effective_run": "2026-12-12T04:03:21+00:00",
+  "confirmed_run": "2026-12-13T04:08:06+00:00",
+  "fields": [
+   "status",
+   "group"
+  ],
+  "from": {
+   "cert": "RSA 2048",
+   "fallback": "X25519",
+   "group": "X25519",
+   "p384": true,
+   "status": "No hybrid",
+   "tls_version": "TLSv1.3"
+  },
+  "to": {
+   "status": "Hybrid",
+   "group": "X25519MLKEM768",
+   "fallback": "X25519",
+   "p384": true,
+   "tls_version": "TLSv1.3",
+   "cert": "RSA 2048"
+  }
+ },
+ {
+  "kind": "upgrade",
+  "host": "glue-fips.ca-central-1.amazonaws.com",
+  "service": "glue",
+  "region": "ca-central-1",
+  "variants": [
+   "fips"
+  ],
+  "effective_run": "2026-12-12T04:03:21+00:00",
+  "confirmed_run": "2026-12-13T04:08:06+00:00",
+  "fields": [
+   "status",
+   "group"
+  ],
+  "from": {
+   "cert": "RSA 2048",
+   "fallback": "P-256",
+   "group": "P-256",
+   "p384": true,
+   "status": "No hybrid",
+   "tls_version": "TLSv1.3"
+  },
+  "to": {
+   "status": "Hybrid",
+   "group": "X25519MLKEM768",
+   "fallback": "P-256",
+   "p384": true,
+   "tls_version": "TLSv1.3",
+   "cert": "RSA 2048"
+  }
+ },
+ {
+  "kind": "upgrade",
+  "host": "glue.ca-central-1.amazonaws.com",
+  "service": "glue",
+  "region": "ca-central-1",
+  "variants": [
+   "standard"
+  ],
+  "effective_run": "2026-12-12T04:03:21+00:00",
+  "confirmed_run": "2026-12-13T04:08:06+00:00",
+  "fields": [
+   "status",
+   "group"
+  ],
+  "from": {
+   "cert": "RSA 2048",
+   "fallback": "X25519",
+   "group": "X25519",
+   "p384": true,
+   "status": "No hybrid",
+   "tls_version": "TLSv1.3"
+  },
+  "to": {
+   "status": "Hybrid",
+   "group": "X25519MLKEM768",
+   "fallback": "X25519",
+   "p384": true,
+   "tls_version": "TLSv1.3",
+   "cert": "RSA 2048"
+  }
+ },
+ {
+  "kind": "upgrade",
+  "host": "glue.ap-southeast-5.api.aws",
+  "service": "glue",
+  "region": "ap-southeast-5",
+  "variants": [
+   "dualstack"
+  ],
+  "effective_run": "2026-12-12T04:03:21+00:00",
+  "confirmed_run": "2026-12-13T04:08:06+00:00",
+  "fields": [
+   "status",
+   "group"
+  ],
+  "from": {
+   "cert": "RSA 2048",
+   "fallback": "X25519",
+   "group": "X25519",
+   "p384": true,
+   "status": "No hybrid",
+   "tls_version": "TLSv1.3"
+  },
+  "to": {
+   "status": "Hybrid",
+   "group": "X25519MLKEM768",
+   "fallback": "X25519",
+   "p384": true,
+   "tls_version": "TLSv1.3",
+   "cert": "RSA 2048"
+  }
+ },
+ {
+  "kind": "upgrade",
+  "host": "glue.ap-southeast-5.amazonaws.com",
+  "service": "glue",
+  "region": "ap-southeast-5",
+  "variants": [
+   "standard"
+  ],
+  "effective_run": "2026-12-12T04:03:21+00:00",
+  "confirmed_run": "2026-12-13T04:08:06+00:00",
+  "fields": [
+   "status",
+   "group"
+  ],
+  "from": {
+   "cert": "RSA 2048",
+   "fallback": "X25519",
+   "group": "X25519",
+   "p384": true,
+   "status": "No hybrid",
+   "tls_version": "TLSv1.3"
+  },
+  "to": {
+   "status": "Hybrid",
+   "group": "X25519MLKEM768",
+   "fallback": "X25519",
+   "p384": true,
+   "tls_version": "TLSv1.3",
+   "cert": "RSA 2048"
+  }
+ },
+ {
+  "kind": "upgrade",
+  "host": "glue.ap-southeast-4.api.aws",
+  "service": "glue",
+  "region": "ap-southeast-4",
+  "variants": [
+   "dualstack"
+  ],
+  "effective_run": "2026-12-12T04:03:21+00:00",
+  "confirmed_run": "2026-12-13T04:08:06+00:00",
+  "fields": [
+   "status",
+   "group"
+  ],
+  "from": {
+   "cert": "RSA 2048",
+   "fallback": "X25519",
+   "group": "X25519",
+   "p384": true,
+   "status": "No hybrid",
+   "tls_version": "TLSv1.3"
+  },
+  "to": {
+   "status": "Hybrid",
+   "group": "X25519MLKEM768",
+   "fallback": "X25519",
+   "p384": true,
+   "tls_version": "TLSv1.3",
+   "cert": "RSA 2048"
+  }
+ },
+ {
+  "kind": "upgrade",
+  "host": "glue.ap-southeast-4.amazonaws.com",
+  "service": "glue",
+  "region": "ap-southeast-4",
+  "variants": [
+   "standard"
+  ],
+  "effective_run": "2026-12-12T04:03:21+00:00",
+  "confirmed_run": "2026-12-13T04:08:06+00:00",
+  "fields": [
+   "status",
+   "group"
+  ],
+  "from": {
+   "cert": "RSA 2048",
+   "fallback": "X25519",
+   "group": "X25519",
+   "p384": true,
+   "status": "No hybrid",
+   "tls_version": "TLSv1.3"
+  },
+  "to": {
+   "status": "Hybrid",
+   "group": "X25519MLKEM768",
+   "fallback": "X25519",
+   "p384": true,
+   "tls_version": "TLSv1.3",
+   "cert": "RSA 2048"
+  }
+ },
+ {
+  "kind": "upgrade",
+  "host": "glue.ap-southeast-1.api.aws",
+  "service": "glue",
+  "region": "ap-southeast-1",
+  "variants": [
+   "dualstack"
+  ],
+  "effective_run": "2026-12-12T04:03:21+00:00",
+  "confirmed_run": "2026-12-13T04:08:06+00:00",
+  "fields": [
+   "status",
+   "group"
+  ],
+  "from": {
+   "cert": "RSA 2048",
+   "fallback": "X25519",
+   "group": "X25519",
+   "p384": true,
+   "status": "No hybrid",
+   "tls_version": "TLSv1.3"
+  },
+  "to": {
+   "status": "Hybrid",
+   "group": "X25519MLKEM768",
+   "fallback": "X25519",
+   "p384": true,
+   "tls_version": "TLSv1.3",
+   "cert": "RSA 2048"
+  }
+ },
+ {
+  "kind": "upgrade",
+  "host": "glue.ap-southeast-1.amazonaws.com",
+  "service": "glue",
+  "region": "ap-southeast-1",
+  "variants": [
+   "standard"
+  ],
+  "effective_run": "2026-12-12T04:03:21+00:00",
+  "confirmed_run": "2026-12-13T04:08:06+00:00",
+  "fields": [
+   "status",
+   "group"
+  ],
+  "from": {
+   "cert": "RSA 2048",
+   "fallback": "X25519",
+   "group": "X25519",
+   "p384": true,
+   "status": "No hybrid",
+   "tls_version": "TLSv1.3"
+  },
+  "to": {
+   "status": "Hybrid",
+   "group": "X25519MLKEM768",
+   "fallback": "X25519",
+   "p384": true,
+   "tls_version": "TLSv1.3",
+   "cert": "RSA 2048"
+  }
+ },
+ {
+  "kind": "upgrade",
+  "host": "glue.ap-northeast-2.api.aws",
+  "service": "glue",
+  "region": "ap-northeast-2",
+  "variants": [
+   "dualstack"
+  ],
+  "effective_run": "2026-12-12T04:03:21+00:00",
+  "confirmed_run": "2026-12-13T04:08:06+00:00",
+  "fields": [
+   "status",
+   "group"
+  ],
+  "from": {
+   "cert": "RSA 2048",
+   "fallback": "X25519",
+   "group": "X25519",
+   "p384": true,
+   "status": "No hybrid",
+   "tls_version": "TLSv1.3"
+  },
+  "to": {
+   "status": "Hybrid",
+   "group": "X25519MLKEM768",
+   "fallback": "X25519",
+   "p384": true,
+   "tls_version": "TLSv1.3",
+   "cert": "RSA 2048"
+  }
+ },
+ {
+  "kind": "upgrade",
+  "host": "glue.ap-northeast-2.amazonaws.com",
+  "service": "glue",
+  "region": "ap-northeast-2",
+  "variants": [
+   "standard"
+  ],
+  "effective_run": "2026-12-12T04:03:21+00:00",
+  "confirmed_run": "2026-12-13T04:08:06+00:00",
+  "fields": [
+   "status",
+   "group"
+  ],
+  "from": {
+   "cert": "RSA 2048",
+   "fallback": "X25519",
+   "group": "X25519",
+   "p384": true,
+   "status": "No hybrid",
+   "tls_version": "TLSv1.3"
+  },
+  "to": {
+   "status": "Hybrid",
+   "group": "X25519MLKEM768",
+   "fallback": "X25519",
+   "p384": true,
+   "tls_version": "TLSv1.3",
+   "cert": "RSA 2048"
+  }
+ },
+ {
+  "kind": "upgrade",
+  "host": "glue.ap-east-2.api.aws",
+  "service": "glue",
+  "region": "ap-east-2",
+  "variants": [
+   "dualstack"
+  ],
+  "effective_run": "2026-12-12T04:03:21+00:00",
+  "confirmed_run": "2026-12-13T04:08:06+00:00",
+  "fields": [
+   "status",
+   "group"
+  ],
+  "from": {
+   "cert": "RSA 2048",
+   "fallback": "X25519",
+   "group": "X25519",
+   "p384": true,
+   "status": "No hybrid",
+   "tls_version": "TLSv1.3"
+  },
+  "to": {
+   "status": "Hybrid",
+   "group": "X25519MLKEM768",
+   "fallback": "X25519",
+   "p384": true,
+   "tls_version": "TLSv1.3",
+   "cert": "RSA 2048"
+  }
+ },
+ {
+  "kind": "upgrade",
+  "host": "glue.ap-east-2.amazonaws.com",
+  "service": "glue",
+  "region": "ap-east-2",
+  "variants": [
+   "standard"
+  ],
+  "effective_run": "2026-12-12T04:03:21+00:00",
+  "confirmed_run": "2026-12-13T04:08:06+00:00",
+  "fields": [
+   "status",
+   "group"
+  ],
+  "from": {
+   "cert": "RSA 2048",
+   "fallback": "X25519",
+   "group": "X25519",
+   "p384": true,
+   "status": "No hybrid",
+   "tls_version": "TLSv1.3"
+  },
+  "to": {
+   "status": "Hybrid",
+   "group": "X25519MLKEM768",
+   "fallback": "X25519",
+   "p384": true,
+   "tls_version": "TLSv1.3",
+   "cert": "RSA 2048"
+  }
+ },
+ {
+  "kind": "upgrade",
   "host": "glue.sa-east-1.api.aws",
   "service": "glue",
   "region": "sa-east-1",
