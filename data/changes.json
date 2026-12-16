@@ -1,6 +1,37 @@
 [
  {
   "kind": "upgrade",
+  "host": "eks.ap-northeast-2.amazonaws.com",
+  "service": "eks",
+  "region": "ap-northeast-2",
+  "variants": [
+   "standard"
+  ],
+  "effective_run": "2026-12-15T04:00:11+00:00",
+  "confirmed_run": "2026-12-16T04:07:11+00:00",
+  "fields": [
+   "status",
+   "group"
+  ],
+  "from": {
+   "cert": "RSA 2048",
+   "fallback": "X25519",
+   "group": "X25519",
+   "p384": true,
+   "status": "No hybrid",
+   "tls_version": "TLSv1.3"
+  },
+  "to": {
+   "status": "Hybrid",
+   "group": "X25519MLKEM768",
+   "fallback": "X25519",
+   "p384": true,
+   "tls_version": "TLSv1.3",
+   "cert": "RSA 2048"
+  }
+ },
+ {
+  "kind": "upgrade",
   "host": "lambda.eu-central-1.api.aws",
   "service": "lambda",
   "region": "eu-central-1",
