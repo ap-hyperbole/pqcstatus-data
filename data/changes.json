@@ -1,6 +1,534 @@
 [
  {
   "kind": "upgrade",
+  "host": "lambda.us-west-2.amazonaws.com",
+  "service": "lambda",
+  "region": "us-west-2",
+  "variants": [
+   "standard"
+  ],
+  "effective_run": "2026-12-22T04:05:23+00:00",
+  "confirmed_run": "2026-12-23T04:01:17+00:00",
+  "fields": [
+   "status",
+   "group"
+  ],
+  "from": {
+   "cert": "RSA 2048",
+   "fallback": "X25519",
+   "group": "X25519",
+   "p384": true,
+   "status": "No hybrid",
+   "tls_version": "TLSv1.3"
+  },
+  "to": {
+   "status": "Hybrid",
+   "group": "X25519MLKEM768",
+   "fallback": "X25519",
+   "p384": true,
+   "tls_version": "TLSv1.3",
+   "cert": "RSA 2048"
+  }
+ },
+ {
+  "kind": "upgrade",
+  "host": "lambda.us-east-1.amazonaws.com",
+  "service": "lambda",
+  "region": "us-east-1",
+  "variants": [
+   "standard"
+  ],
+  "effective_run": "2026-12-22T04:05:23+00:00",
+  "confirmed_run": "2026-12-23T04:01:17+00:00",
+  "fields": [
+   "status",
+   "group"
+  ],
+  "from": {
+   "cert": "RSA 2048",
+   "fallback": "X25519",
+   "group": "X25519",
+   "p384": true,
+   "status": "No hybrid",
+   "tls_version": "TLSv1.3"
+  },
+  "to": {
+   "status": "Hybrid",
+   "group": "X25519MLKEM768",
+   "fallback": "X25519",
+   "p384": true,
+   "tls_version": "TLSv1.3",
+   "cert": "RSA 2048"
+  }
+ },
+ {
+  "kind": "upgrade",
+  "host": "cognito-idp.me-central-1.amazonaws.com",
+  "service": "cognito-idp",
+  "region": "me-central-1",
+  "variants": [
+   "standard",
+   "dualstack"
+  ],
+  "effective_run": "2026-12-22T04:05:23+00:00",
+  "confirmed_run": "2026-12-23T04:01:17+00:00",
+  "fields": [
+   "status",
+   "group"
+  ],
+  "from": {
+   "cert": "RSA 2048",
+   "fallback": "X25519",
+   "group": "X25519",
+   "p384": true,
+   "status": "No hybrid",
+   "tls_version": "TLSv1.3"
+  },
+  "to": {
+   "status": "Hybrid",
+   "group": "X25519MLKEM768",
+   "fallback": "X25519",
+   "p384": true,
+   "tls_version": "TLSv1.3",
+   "cert": "RSA 2048"
+  }
+ },
+ {
+  "kind": "upgrade",
+  "host": "athena.eu-west-1.api.aws",
+  "service": "athena",
+  "region": "eu-west-1",
+  "variants": [
+   "dualstack"
+  ],
+  "effective_run": "2026-12-22T04:05:23+00:00",
+  "confirmed_run": "2026-12-23T04:01:17+00:00",
+  "fields": [
+   "status",
+   "group"
+  ],
+  "from": {
+   "cert": "RSA 2048",
+   "fallback": "X25519",
+   "group": "X25519",
+   "p384": true,
+   "status": "No hybrid",
+   "tls_version": "TLSv1.3"
+  },
+  "to": {
+   "status": "Hybrid",
+   "group": "X25519MLKEM768",
+   "fallback": "X25519",
+   "p384": true,
+   "tls_version": "TLSv1.3",
+   "cert": "RSA 2048"
+  }
+ },
+ {
+  "kind": "upgrade",
+  "host": "athena.eu-west-1.amazonaws.com",
+  "service": "athena",
+  "region": "eu-west-1",
+  "variants": [
+   "standard"
+  ],
+  "effective_run": "2026-12-22T04:05:23+00:00",
+  "confirmed_run": "2026-12-23T04:01:17+00:00",
+  "fields": [
+   "status",
+   "group"
+  ],
+  "from": {
+   "cert": "RSA 2048",
+   "fallback": "X25519",
+   "group": "X25519",
+   "p384": true,
+   "status": "No hybrid",
+   "tls_version": "TLSv1.3"
+  },
+  "to": {
+   "status": "Hybrid",
+   "group": "X25519MLKEM768",
+   "fallback": "X25519",
+   "p384": true,
+   "tls_version": "TLSv1.3",
+   "cert": "RSA 2048"
+  }
+ },
+ {
+  "kind": "upgrade",
+  "host": "athena.eu-central-1.api.aws",
+  "service": "athena",
+  "region": "eu-central-1",
+  "variants": [
+   "dualstack"
+  ],
+  "effective_run": "2026-12-22T04:05:23+00:00",
+  "confirmed_run": "2026-12-23T04:01:17+00:00",
+  "fields": [
+   "status",
+   "group"
+  ],
+  "from": {
+   "cert": "RSA 2048",
+   "fallback": "X25519",
+   "group": "X25519",
+   "p384": true,
+   "status": "No hybrid",
+   "tls_version": "TLSv1.3"
+  },
+  "to": {
+   "status": "Hybrid",
+   "group": "X25519MLKEM768",
+   "fallback": "X25519",
+   "p384": true,
+   "tls_version": "TLSv1.3",
+   "cert": "RSA 2048"
+  }
+ },
+ {
+  "kind": "upgrade",
+  "host": "athena.eu-central-1.amazonaws.com",
+  "service": "athena",
+  "region": "eu-central-1",
+  "variants": [
+   "standard"
+  ],
+  "effective_run": "2026-12-22T04:05:23+00:00",
+  "confirmed_run": "2026-12-23T04:01:17+00:00",
+  "fields": [
+   "status",
+   "group"
+  ],
+  "from": {
+   "cert": "RSA 2048",
+   "fallback": "X25519",
+   "group": "X25519",
+   "p384": true,
+   "status": "No hybrid",
+   "tls_version": "TLSv1.3"
+  },
+  "to": {
+   "status": "Hybrid",
+   "group": "X25519MLKEM768",
+   "fallback": "X25519",
+   "p384": true,
+   "tls_version": "TLSv1.3",
+   "cert": "RSA 2048"
+  }
+ },
+ {
+  "kind": "upgrade",
+  "host": "athena-fips.ca-central-1.api.aws",
+  "service": "athena",
+  "region": "ca-central-1",
+  "variants": [
+   "fips-dualstack"
+  ],
+  "effective_run": "2026-12-22T04:05:23+00:00",
+  "confirmed_run": "2026-12-23T04:01:17+00:00",
+  "fields": [
+   "status",
+   "group"
+  ],
+  "from": {
+   "cert": "RSA 2048",
+   "fallback": "P-256",
+   "group": "P-256",
+   "p384": true,
+   "status": "No hybrid",
+   "tls_version": "TLSv1.3"
+  },
+  "to": {
+   "status": "Hybrid",
+   "group": "X25519MLKEM768",
+   "fallback": "P-256",
+   "p384": true,
+   "tls_version": "TLSv1.3",
+   "cert": "RSA 2048"
+  }
+ },
+ {
+  "kind": "upgrade",
+  "host": "athena.ca-central-1.api.aws",
+  "service": "athena",
+  "region": "ca-central-1",
+  "variants": [
+   "dualstack"
+  ],
+  "effective_run": "2026-12-22T04:05:23+00:00",
+  "confirmed_run": "2026-12-23T04:01:17+00:00",
+  "fields": [
+   "status",
+   "group"
+  ],
+  "from": {
+   "cert": "RSA 2048",
+   "fallback": "X25519",
+   "group": "X25519",
+   "p384": true,
+   "status": "No hybrid",
+   "tls_version": "TLSv1.3"
+  },
+  "to": {
+   "status": "Hybrid",
+   "group": "X25519MLKEM768",
+   "fallback": "X25519",
+   "p384": true,
+   "tls_version": "TLSv1.3",
+   "cert": "RSA 2048"
+  }
+ },
+ {
+  "kind": "upgrade",
+  "host": "athena-fips.ca-central-1.amazonaws.com",
+  "service": "athena",
+  "region": "ca-central-1",
+  "variants": [
+   "fips"
+  ],
+  "effective_run": "2026-12-22T04:05:23+00:00",
+  "confirmed_run": "2026-12-23T04:01:17+00:00",
+  "fields": [
+   "status",
+   "group"
+  ],
+  "from": {
+   "cert": "RSA 2048",
+   "fallback": "P-256",
+   "group": "P-256",
+   "p384": true,
+   "status": "No hybrid",
+   "tls_version": "TLSv1.3"
+  },
+  "to": {
+   "status": "Hybrid",
+   "group": "X25519MLKEM768",
+   "fallback": "P-256",
+   "p384": true,
+   "tls_version": "TLSv1.3",
+   "cert": "RSA 2048"
+  }
+ },
+ {
+  "kind": "upgrade",
+  "host": "athena.ca-central-1.amazonaws.com",
+  "service": "athena",
+  "region": "ca-central-1",
+  "variants": [
+   "standard"
+  ],
+  "effective_run": "2026-12-22T04:05:23+00:00",
+  "confirmed_run": "2026-12-23T04:01:17+00:00",
+  "fields": [
+   "status",
+   "group"
+  ],
+  "from": {
+   "cert": "RSA 2048",
+   "fallback": "X25519",
+   "group": "X25519",
+   "p384": true,
+   "status": "No hybrid",
+   "tls_version": "TLSv1.3"
+  },
+  "to": {
+   "status": "Hybrid",
+   "group": "X25519MLKEM768",
+   "fallback": "X25519",
+   "p384": true,
+   "tls_version": "TLSv1.3",
+   "cert": "RSA 2048"
+  }
+ },
+ {
+  "kind": "upgrade",
+  "host": "athena.ap-southeast-7.api.aws",
+  "service": "athena",
+  "region": "ap-southeast-7",
+  "variants": [
+   "dualstack"
+  ],
+  "effective_run": "2026-12-22T04:05:23+00:00",
+  "confirmed_run": "2026-12-23T04:01:17+00:00",
+  "fields": [
+   "status",
+   "group"
+  ],
+  "from": {
+   "cert": "RSA 2048",
+   "fallback": "X25519",
+   "group": "X25519",
+   "p384": true,
+   "status": "No hybrid",
+   "tls_version": "TLSv1.3"
+  },
+  "to": {
+   "status": "Hybrid",
+   "group": "X25519MLKEM768",
+   "fallback": "X25519",
+   "p384": true,
+   "tls_version": "TLSv1.3",
+   "cert": "RSA 2048"
+  }
+ },
+ {
+  "kind": "upgrade",
+  "host": "athena.ap-southeast-7.amazonaws.com",
+  "service": "athena",
+  "region": "ap-southeast-7",
+  "variants": [
+   "standard"
+  ],
+  "effective_run": "2026-12-22T04:05:23+00:00",
+  "confirmed_run": "2026-12-23T04:01:17+00:00",
+  "fields": [
+   "status",
+   "group"
+  ],
+  "from": {
+   "cert": "RSA 2048",
+   "fallback": "X25519",
+   "group": "X25519",
+   "p384": true,
+   "status": "No hybrid",
+   "tls_version": "TLSv1.3"
+  },
+  "to": {
+   "status": "Hybrid",
+   "group": "X25519MLKEM768",
+   "fallback": "X25519",
+   "p384": true,
+   "tls_version": "TLSv1.3",
+   "cert": "RSA 2048"
+  }
+ },
+ {
+  "kind": "upgrade",
+  "host": "athena.ap-southeast-6.api.aws",
+  "service": "athena",
+  "region": "ap-southeast-6",
+  "variants": [
+   "dualstack"
+  ],
+  "effective_run": "2026-12-22T04:05:23+00:00",
+  "confirmed_run": "2026-12-23T04:01:17+00:00",
+  "fields": [
+   "status",
+   "group"
+  ],
+  "from": {
+   "cert": "RSA 2048",
+   "fallback": "X25519",
+   "group": "X25519",
+   "p384": true,
+   "status": "No hybrid",
+   "tls_version": "TLSv1.3"
+  },
+  "to": {
+   "status": "Hybrid",
+   "group": "X25519MLKEM768",
+   "fallback": "X25519",
+   "p384": true,
+   "tls_version": "TLSv1.3",
+   "cert": "RSA 2048"
+  }
+ },
+ {
+  "kind": "upgrade",
+  "host": "athena.ap-southeast-6.amazonaws.com",
+  "service": "athena",
+  "region": "ap-southeast-6",
+  "variants": [
+   "standard"
+  ],
+  "effective_run": "2026-12-22T04:05:23+00:00",
+  "confirmed_run": "2026-12-23T04:01:17+00:00",
+  "fields": [
+   "status",
+   "group"
+  ],
+  "from": {
+   "cert": "RSA 2048",
+   "fallback": "X25519",
+   "group": "X25519",
+   "p384": true,
+   "status": "No hybrid",
+   "tls_version": "TLSv1.3"
+  },
+  "to": {
+   "status": "Hybrid",
+   "group": "X25519MLKEM768",
+   "fallback": "X25519",
+   "p384": true,
+   "tls_version": "TLSv1.3",
+   "cert": "RSA 2048"
+  }
+ },
+ {
+  "kind": "upgrade",
+  "host": "athena.ap-southeast-5.api.aws",
+  "service": "athena",
+  "region": "ap-southeast-5",
+  "variants": [
+   "dualstack"
+  ],
+  "effective_run": "2026-12-22T04:05:23+00:00",
+  "confirmed_run": "2026-12-23T04:01:17+00:00",
+  "fields": [
+   "status",
+   "group"
+  ],
+  "from": {
+   "cert": "RSA 2048",
+   "fallback": "X25519",
+   "group": "X25519",
+   "p384": true,
+   "status": "No hybrid",
+   "tls_version": "TLSv1.3"
+  },
+  "to": {
+   "status": "Hybrid",
+   "group": "X25519MLKEM768",
+   "fallback": "X25519",
+   "p384": true,
+   "tls_version": "TLSv1.3",
+   "cert": "RSA 2048"
+  }
+ },
+ {
+  "kind": "upgrade",
+  "host": "athena.ap-southeast-5.amazonaws.com",
+  "service": "athena",
+  "region": "ap-southeast-5",
+  "variants": [
+   "standard"
+  ],
+  "effective_run": "2026-12-22T04:05:23+00:00",
+  "confirmed_run": "2026-12-23T04:01:17+00:00",
+  "fields": [
+   "status",
+   "group"
+  ],
+  "from": {
+   "cert": "RSA 2048",
+   "fallback": "X25519",
+   "group": "X25519",
+   "p384": true,
+   "status": "No hybrid",
+   "tls_version": "TLSv1.3"
+  },
+  "to": {
+   "status": "Hybrid",
+   "group": "X25519MLKEM768",
+   "fallback": "X25519",
+   "p384": true,
+   "tls_version": "TLSv1.3",
+   "cert": "RSA 2048"
+  }
+ },
+ {
+  "kind": "upgrade",
   "host": "lambda.us-west-2.api.aws",
   "service": "lambda",
   "region": "us-west-2",
